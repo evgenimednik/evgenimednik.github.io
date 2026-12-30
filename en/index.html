@@ -1,100 +1,337 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Evgeniy Mednik, AI video</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Ads and short stories with AI and 3D: idea, storyboard, animation, sound, editing.">
-<link rel="alternate" hreflang="ru" href="https://evgenimednik.github.io/"><link rel="alternate" hreflang="en" href="https://evgenimednik.github.io/en/"><link rel="canonical" href="https://evgenimednik.github.io/en/"><meta property="og:type" content="website"><meta property="og:url" content="https://evgenimednik.github.io/en/"><meta property="og:title" content="Evgeniy Mednik: AI video and 3D animation"><meta property="og:description" content="Ads, cartoons and short stories people watch to the end."><meta property="og:image" content="https://evgenimednik.github.io/p/og_en.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<title>Evgeniy Mednik, AI video and 3D</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Ads, cartoons and stories made with AI and 3D. Idea, animation, sound and editing by one person.">
+<meta name="theme-color" content="#a82f2c">
+<link rel="alternate" hreflang="ru" href="https://evgenimednik.github.io/"><link rel="alternate" hreflang="en" href="https://evgenimednik.github.io/en/"><link rel="canonical" href="https://evgenimednik.github.io/en/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://evgenimednik.github.io/en/"><meta property="og:title" content="Evgeniy Mednik: AI video and 3D"><meta property="og:description" content="Ads, cartoons and stories."><meta property="og:image" content="https://evgenimednik.github.io/p/og_en.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../p/icon.png">
+<link rel="preload" as="image" href="../p/gate_l.webp"><link rel="preload" as="image" href="../p/gate_r.webp">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#141414,#f6f3ea);--soft:light-dark(#5a5750,#b5b0a3);--line:light-dark(#141414,#4a4740);--y:#ffd21f;--red:#d92b20}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
-.in{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
-@media(min-width:1300px){.in{padding-inline:30px}}
-h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
-h1,h2{font-weight:900;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
-h1{font-size:clamp(36px,4.7vw,62px)}h2{font-size:clamp(32px,4.4vw,52px)}
-h3{font-weight:700;font-size:21px;line-height:1.2}
-a{color:inherit}video,img{display:block;width:100%;height:100%;object-fit:cover}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.hero,.end{background:var(--y);color:#141414}
-nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding-block:14px}
-nav b{font-weight:900;margin-right:auto;font-size:18px}
-nav a{text-decoration:none;font-weight:500;padding:11px 0}nav a:hover{text-decoration:underline}
-.lang{font-weight:900!important;border:2px solid #141414;border-radius:4px;padding:5px 10px!important;margin-block:6px}.lang:hover{background:#141414;color:var(--y);text-decoration:none!important}
-.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:44px;align-items:center;padding-block:28px 64px}
-.top p{font-size:19px;max-width:34em;margin-top:22px}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;font:700 17px Rubik,sans-serif;text-decoration:none;background:#141414;color:#fff;border:2px solid #141414;border-radius:4px}
-.btn.b{background:none;color:#141414}.btn:hover{background:var(--red);border-color:var(--red);color:#fff}
-.trio{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:12px;align-items:center}
-.play{position:relative;display:block;width:100%;padding:0;border:0;background:#222;cursor:pointer;aspect-ratio:9/16;overflow:hidden;border-radius:6px}
-.tag{position:absolute;left:10px;bottom:12px;background:#f7efdc;color:#141414;border:2px solid #141414;box-shadow:3px 3px 0 #141414;padding:3px 9px;font:900 14px/1.3 Rubik,sans-serif;transform:rotate(-2deg);text-align:left;max-width:calc(100% - 22px)}
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 40px;border-top:3px solid #141414;padding-block:22px 34px}
-.nums b{display:block;font-weight:900;font-size:clamp(28px,3.8vw,46px);line-height:1.1;font-variant-numeric:tabular-nums}
-.nums span{font-size:15px;line-height:1.35;display:block;max-width:24em}.nums small{grid-column:1/-1;font-size:13px}
-section{padding-block:clamp(48px,7vw,92px)}
-.case{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px 52px;margin-top:34px;align-items:start}
-.case p{max-width:62ch;margin-top:14px}.case h3{font-size:clamp(24px,2.6vw,32px);font-weight:900}
-.kind{color:var(--red);font-weight:700;font-size:15px}
-:root[data-theme=dark] .kind{color:#ff7a6e}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .kind{color:#ff7a6e}}
-.frames{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}
-.frames img{aspect-ratio:9/16;border-radius:4px}.frames b{display:block;margin-top:8px;font-variant-numeric:tabular-nums}.frames span{font-size:14px;line-height:1.35;display:block;color:var(--soft)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 28px;margin-top:34px}
-.grid h3{margin-top:14px}.grid p{margin-top:6px}.grid .with{color:var(--soft);font-size:15px}
-.next{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;aspect-ratio:9/16;padding:22px;background:var(--y);color:#141414;border-radius:6px;text-decoration:none}.next b{font-weight:900;font-size:clamp(21px,2.6vw,36px);line-height:1.05}.next span{font-weight:500;text-decoration:underline}.note{margin-top:14px;color:var(--soft)}video::cue{font:700 17px Rubik,sans-serif;background:#000b;color:#fff}.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:34px}
-.steps li{border-top:4px solid var(--y);padding-top:14px}.steps p{margin-top:6px}
-.end h2{font-size:clamp(36px,6vw,76px);max-width:14ch}.end p{margin-top:18px;max-width:48ch;font-size:19px}
-.end small{display:block;margin-top:44px;font-size:14px}
-dialog{border:0;padding:0;background:#000;color:#fff;border-radius:8px;max-width:min(94vw,calc(86vh*9/16));width:480px;overflow:hidden}
-dialog::backdrop{background:#000c}dialog video{aspect-ratio:9/16;height:auto;object-fit:contain}
-dialog button{position:absolute;right:8px;top:8px;z-index:1;min-width:44px;min-height:44px;border:0;border-radius:4px;background:#000a;color:#fff;font:700 15px Rubik,sans-serif;padding:0 14px;cursor:pointer}
-@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr);gap:30px;padding-block:12px 40px}.case{grid-template-columns:minmax(0,1fr)}.case>.play{max-width:340px}.grid,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.nums{gap:14px}.nums b{font-size:clamp(18px,5.7vw,30px)}.nums span{font-size:13px}.frames{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{gap:32px 14px}.grid p{font-size:15px}.steps{grid-template-columns:minmax(0,1fr)}.trio .tag{font-size:13px;padding:2px 6px;left:6px}nav{gap:0 18px}nav b{width:100%}nav a{font-size:15px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head><body>
-<header class="hero"><div class="in">
-<nav aria-label="Sections"><b>Evgeniy Mednik</b><a href="#work">Work</a><a href="#how">Process</a><a href="#contact">Contact</a><a class="lang" href="../" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a></nav>
-<div class="top"><div>
-<h1>Videos people watch to the end</h1>
-<p>I make ads and short stories with AI and 3D: funny cartoons, cinematic stories, hand-drawn drama. I handle it all: idea, storyboard, characters, animation, voice, sound and editing.</p>
-<div class="btns"><a class="btn" href="#work">See the work</a><a class="btn b" href="#contact">Discuss a video</a></div>
-</div><div class="trio" id="trio"></div></div>
-<div class="nums"><div><b>60%</b><span>of viewers reached the last second of “The Man Who Locked the Sea”</span></div><div><b>205,000</b><span>Instagram views in 30 days</span></div><div><b>24,500</b><span>TikTok followers</span></div><small>KADRAI channel, Instagram and TikTok stats as of Dec 28, 2026</small></div>
-</div></header>
-<main>
+@font-face{font-family:Dela;src:url(../f/dela.woff2)}
+@font-face{font-family:Golos;src:url(../f/golos.woff2);font-weight:400 700}
+@font-face{font-family:Sea;src:url(../f/sea.woff2)}
+@font-face{font-family:Kz;src:url(../f/kz.woff2);font-weight:1 1000}
+@font-face{font-family:Plane;src:url(../f/plane.woff2);font-weight:100 900}
+@font-face{font-family:Navy;src:url(../f/navy.woff2)}
+@font-face{font-family:Taiga;src:url(../f/taiga.woff2)}
+@font-face{font-family:Fish;src:url(../f/fish.woff2)}
+:root{color-scheme:light;--ink:#0b1b26;--wall:#b9cdc6;--foam:#eef6f3;--red:#c63d38;--deep:#7c1f1f;--coat:#ffc51f;--pad:clamp(18px,3.4vw,56px);--gap:calc(100lvh - 100svh);--out:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);scrollbar-color:var(--red) var(--ink)}
+body{font:400 18px/1.5 Golos,Arial,sans-serif;color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}ul,ol{list-style:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+img,video,canvas{display:block}
+:focus-visible{outline:3px solid var(--coat);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h2{font:400 clamp(34px,6.6vw,104px)/.98 Dela,Arial,sans-serif;letter-spacing:-.02em;text-wrap:balance}
 
-<section id="work"><div class="in"><h2>Five videos, five different styles</h2><p class="note">The videos are in Russian. English subtitles turn on when you open one.</p><div class="grid" id="g"></div></div></section>
-<section id="how" style="padding-top:0"><div class="in"><h2>How we work</h2><ol class="steps">
-<li><h3>Idea and script</h3><p>We find one clear problem and a good ending. You approve the script before any animation starts.</p></li>
-<li><h3>Rough scene</h3><p>I build a simple scene in Blender. You see camera, places and timing while changes are still cheap.</p></li>
-<li><h3>Characters and animation</h3><p>Every character and product gets a reference sheet, so faces and shapes stay the same from shot to shot.</p></li>
-<li><h3>Sound and delivery</h3><p>Voice, music, subtitles and a frame-by-frame check. You get a vertical 1080×1920 file, ready to post.</p></li></ol></div></section>
+/* верхняя строка */
+.bar{position:fixed;z-index:90;inset:0 0 auto;display:flex;align-items:center;gap:clamp(14px,2vw,30px);padding:14px var(--pad);color:#fff;transition:transform .5s var(--out)}
+.bar.up{transform:translateY(-110%)}
+.bar .me{font:400 17px/1 Dela;text-decoration:none;margin-right:auto;opacity:0;transition:opacity .4s}
+.bar.named .me{opacity:1}
+.bar a{font-weight:600;font-size:16px;text-decoration:none;padding:10px 0;text-shadow:0 1px 10px #0009}
+.bar a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.bar .lang{background:var(--coat);color:var(--ink);text-shadow:none;padding:8px 13px;font-weight:700}
+.bar .lang:hover{background:#fff;text-decoration:none}
+
+/* сцена: один липкий экран, внутри слои */
+.track{position:relative;height:calc(100lvh*14.6)}
+.stage{position:sticky;top:0;height:100lvh;overflow:hidden;background:var(--ink)}
+.film{position:absolute;inset:0;color:#fff;overflow:hidden;visibility:hidden;background:var(--c);will-change:clip-path}
+.film.see{visibility:visible}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.film::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--c) 0,color-mix(in srgb,var(--c) 72%,transparent) 26%,transparent 62%);pointer-events:none}
+.cap{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:calc(clamp(22px,4.4vh,52px) + var(--gap));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end}
+.film h2{grid-column:1/-1;color:var(--a);font-weight:400;text-wrap:nowrap}
+.film h2 .w{display:inline-block;white-space:nowrap}
+.film h2 i{display:inline-block;font-style:normal;opacity:0}
+.cap p{max-width:44ch;font-size:clamp(16px,1.35vw,21px);line-height:1.42;opacity:0;transform:translateY(24px);transition:.5s var(--out)}
+.go{display:inline-flex;align-items:center;gap:14px;min-height:64px;padding:0 28px 0 24px;background:var(--a);color:var(--k);font-weight:700;font-size:19px;opacity:0;transform:translateY(24px);transition:opacity .5s var(--out),transform .5s var(--out),background .2s,color .2s}
+.go svg{width:20px;height:22px;fill:currentColor}.go:hover{background:#fff;color:#000}
+.on .cap p,.on .go{opacity:1;transform:none;transition-delay:.45s,.45s,0s,0s}.on .go{transition-delay:.55s,.55s,0s,0s}
+.film.on{cursor:pointer}
+
+html[lang=en] #more h2{letter-spacing:-.02em;margin-left:0}html[lang=en] #taiga h2{font-size:clamp(40px,7vw,146px)}
+/* у каждого ролика свои титры и своё появление букв */
+#more{--c:#07384f;--a:#ffd23c;--k:#07283a}#more h2{font:400 clamp(50px,11.5vw,240px)/1 Sea;letter-spacing:-.225em;margin:0 0 .1em -.06em}
+#kuznitsa{--c:#0f1b1a;--a:#ffa41c;--k:#1a0f00}#kuznitsa h2{font:1000 clamp(92px,28vw,600px)/.74 Kz;letter-spacing:-.025em;text-transform:uppercase;margin-left:-.02em}
+#samolet{--c:#0a2a4a;--a:#c9ff4d;--k:#0c2440}#samolet h2{font:800 clamp(66px,14.4vw,300px)/.78 Plane;text-transform:uppercase;letter-spacing:-.01em}
+#flot{--c:#1c0f33;--a:#ff7ab8;--k:#22082f}#flot h2{font:400 clamp(44px,9.6vw,200px)/1.22 Navy;margin-bottom:.2em}
+#taiga{--c:#16241c;--a:#f4ead0;--k:#1b2a20}#taiga h2{font:400 clamp(50px,10.7vw,220px)/.95 Taiga;letter-spacing:-.01em}
+#ryba{--c:#063f8c;--a:#ffe81a;--k:#06305f}#ryba h2{font:400 clamp(40px,8.5vw,176px)/.98 Fish;letter-spacing:-.02em}
+.on h2 i{animation:.9s var(--out) both;animation-delay:calc(var(--n)*38ms)}
+#more.on i{animation-name:wave,bob;animation-duration:1s,3.4s;animation-timing-function:var(--out),ease-in-out;animation-iteration-count:1,infinite;animation-delay:calc(var(--n)*50ms),calc(1s + var(--n)*140ms);animation-fill-mode:both,none}
+@keyframes wave{0%{opacity:0;transform:translateY(120%) rotate(18deg)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(-5%) rotate(-1.4deg)}}
+#kuznitsa.on i{animation-name:stamp;animation-duration:.42s;animation-timing-function:cubic-bezier(.5,0,.9,.4);animation-delay:calc(var(--n)*85ms)}
+@keyframes stamp{0%{opacity:0;transform:scale(2.6) translateY(-30%)}70%{opacity:1;transform:scale(.94,.9)}100%{opacity:1;transform:none}}
+#samolet.on i{animation-name:land;animation-duration:1.1s}
+@keyframes land{0%{opacity:0;transform:translate(-60%,-150%) rotate(-32deg)}35%{opacity:1}78%{transform:translateY(0) rotate(3deg)}100%{opacity:1;transform:none}}
+#flot.on i{animation-name:fizz;animation-duration:.95s}
+@keyframes fizz{0%{opacity:0;transform:translateY(90%) scale(.3)}55%{opacity:1;transform:translateY(-14%) scale(1.12)}100%{opacity:1;transform:none}}
+#taiga.on i{animation-name:snow;animation-duration:1.5s;animation-delay:calc(var(--n)*70ms)}
+@keyframes snow{0%{opacity:0;filter:blur(18px);transform:translateY(-26%)}100%{opacity:1;filter:none;transform:none}}
+#ryba.on i{animation-name:gulp;animation-duration:.8s}
+@keyframes gulp{0%{opacity:0;transform:translateX(-120%) scale(1.9,.4)}60%{opacity:1;transform:translateX(6%) scale(.82,1.18)}100%{opacity:1;transform:none}}
+
+.edge{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+.edge path{fill:none;stroke-linejoin:round}
+
+/* ворота */
+.gate{position:absolute;inset:0;z-index:30;perspective:1500px;perspective-origin:50% 58%;pointer-events:none}
+.leaf{position:absolute;top:0;bottom:0;width:calc(50% + .5px);background-size:cover;will-change:transform;backface-visibility:hidden}
+.leaf.l{left:0;transform-origin:0 50%;background-image:url(../p/gate_l.webp);background-position:100% 70%}
+.leaf.r{right:0;transform-origin:100% 50%;background-image:url(../p/gate_r.webp);background-position:0 70%}
+.leaf::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,#3b0d12cc,transparent 34%,transparent 74%,#3b0d1288)}
+.leaf::after{content:"";position:absolute;inset:0;background:#12060a;opacity:var(--sh,0)}
+.paint{position:absolute;inset:0;overflow:hidden}
+.paint img{position:absolute;top:var(--nt);width:calc(100vw - 2*var(--pad));height:var(--nh);object-fit:contain;object-position:50% 0;mix-blend-mode:hard-light}
+.l .paint img{left:var(--pad)}.r .paint img{right:var(--pad)}
+.gate,.talk{--nt:calc(clamp(64px,11vh,120px));--nh:46svh;--lk:min(33svh,30vw)}
+.lock{position:absolute;left:0;top:calc(100svh - var(--lk)*.5 - clamp(20px,5vh,64px) - var(--lk)*.5);width:var(--lk);height:var(--lk);margin-left:calc(var(--lk)*-.5);perspective:1100px;transform-style:flat}
+.lock>img{width:100%;height:100%;filter:drop-shadow(0 10px 14px #2a0708b0)}
+.keybox{position:absolute;left:50%;top:46%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-8deg) rotateY(calc(-34deg + var(--mx,0)*9deg))}
+.key{position:absolute;transform-style:preserve-3d;width:calc(var(--lk)*1.12);aspect-ratio:1200/376;right:calc(var(--lk)*-.14);top:0;margin-top:calc(var(--lk)*-.175);transform-origin:50% 41%}
+.keyw{position:absolute;transform-style:preserve-3d;transform:scaleX(-1);left:0;top:0}
+.key img{position:absolute;inset:0;width:100%;height:100%}
+.hello{position:absolute;z-index:31;left:var(--pad);right:var(--pad);bottom:calc(clamp(22px,4.4vh,52px) + var(--gap));display:flex;justify-content:space-between;align-items:end;gap:20px;color:#fff;pointer-events:none}
+.hello p{max-width:17em;font-weight:600;font-size:clamp(18px,1.75vw,27px);line-height:1.28;text-shadow:0 2px 14px #2a0708}
+.hello p+p{text-align:right;max-width:11em}
+#spray{position:absolute;inset:0;width:100%;height:100%;z-index:32;pointer-events:none}
+
+/* указатель роликов справа */
+.rail{position:absolute;z-index:40;right:calc(var(--pad)*.55);top:50%;transform:translateY(-50%);display:grid;opacity:0;visibility:hidden;transition:.4s}
+.rail.show{opacity:1;visibility:visible}
+.rail button{display:flex;justify-content:flex-end;align-items:center;gap:12px;height:34px;color:#fff;font-weight:600;font-size:15px;text-shadow:0 1px 8px #000b}
+.rail span{opacity:0;transform:translateX(8px);transition:.25s}
+.rail b{width:12px;height:12px;background:#fff;transition:.3s var(--out);box-shadow:0 0 0 1px #0004}
+.rail button:hover span,.rail button:focus-visible span{opacity:1;transform:none}
+.rail .now b{height:28px;background:var(--coat)}
+
+/* черновик и фильм */
+.how{background:var(--ink);color:var(--foam);padding:clamp(70px,12vh,150px) var(--pad) clamp(70px,11vh,140px);position:relative}
+.duo{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(28px,5vw,90px);align-items:center;max-width:1500px;margin:auto}
+.duo p{margin-top:26px;font-size:clamp(17px,1.4vw,21px);max-width:36em}
+.wipe{position:relative;width:min(100%,460px,calc(82svh*9/16));aspect-ratio:9/16;margin:auto;cursor:ew-resize;touch-action:pan-y;user-select:none;background:#1b2c38}
+.wipe canvas{width:100%;height:100%}
+.wipe .bar2{position:absolute;top:-14px;bottom:-14px;left:calc(var(--x)*100%);width:6px;margin-left:-3px;background:var(--coat);pointer-events:none}
+.wipe .bar2::after{content:"";position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;background:var(--coat) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 58'%3E%3Cpath d='M22 17 10 29l12 12M36 17l12 12-12 12' fill='none' stroke='%230b1b26' stroke-width='5'/%3E%3C/svg%3E")}
+.wipe input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:ew-resize;pointer-events:none}
+.wipe em{position:absolute;bottom:12px;font-style:normal;font-weight:700;font-size:15px;background:var(--ink);color:#fff;padding:5px 10px}
+.wipe em:nth-of-type(1){left:12px}.wipe em:nth-of-type(2){right:12px;background:var(--coat);color:var(--ink)}
+.way{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,48px);max-width:1500px;margin:clamp(56px,10vh,120px) auto 0}
+.way h3{font:400 clamp(20px,1.9vw,28px)/1.1 Dela;color:var(--coat)}.way p{margin-top:12px;font-size:17px;color:#c9dad9}
+
+/* числа */
+.nums{background:var(--wall);padding:clamp(60px,11vh,130px) var(--pad) clamp(40px,7vh,90px);overflow:hidden}
+.nums li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(14px,3vw,50px);align-items:end;max-width:1500px;margin:auto}
+.nums li+li{margin-top:clamp(20px,4vh,46px)}
+.nums b{font:400 clamp(52px,10.4vw,180px)/.9 Dela;letter-spacing:-.035em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nums li:nth-child(1) b{color:#0d5b7c}.nums li:nth-child(2) b{color:var(--red)}
+.nums span{font-size:clamp(17px,1.7vw,26px);line-height:1.3;max-width:17em;padding-bottom:.5em}
+.nums small{display:block;max-width:1500px;margin:34px auto 0;font-size:15px;color:#2f4a4d}
+
+/* афиши */
+.row{background:var(--wall);padding:20px 0 clamp(70px,12vh,150px)}
+.row h2{padding:0 var(--pad);max-width:calc(1500px + 2*var(--pad));margin:auto}
+.row ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1vw,18px);padding:34px var(--pad) 0;max-width:calc(1500px + 2*var(--pad));margin:auto}
+.row button{display:block;width:100%;text-align:left}
+.row figure{position:relative;overflow:hidden;aspect-ratio:9/16;background:var(--ink)}
+.row img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--out)}
+.row li{transition:transform .6s var(--out)}
+.row li:nth-child(odd){transform:translateY(22px)}
+@media(hover:hover){.row li:hover{transform:translateY(-8px)}.row li:hover img{transform:scale(1.07)}}
+.row strong{display:block;margin-top:12px;font-size:17px;line-height:1.2}.row li span{font-size:15px;color:#2f4a4d}
+
+/* последние ворота */
+.last{position:relative;height:230lvh;background:var(--wall);margin-top:-1px}
+.last .stage{background:var(--ink)}
+.sea2{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.talk{position:absolute;z-index:31;left:var(--pad);right:var(--pad);bottom:calc(clamp(22px,4.4vh,52px) + var(--gap));color:#fff;display:flex;flex-wrap:wrap;gap:14px;align-items:end;opacity:0;transform:translateY(30px);transition:.6s var(--out);visibility:hidden}
+.shut .talk{opacity:1;transform:none;visibility:visible}
+.talk p{flex:0 1 auto;max-width:calc(50vw - var(--lk)*.5 - var(--pad) - 24px);font-weight:600;font-size:clamp(17px,1.5vw,23px);line-height:1.34;text-shadow:0 2px 14px #2a0708;margin-right:auto}
+.talk a{display:inline-flex;align-items:center;min-height:62px;padding:0 26px;font-weight:700;font-size:18px;text-decoration:none;background:var(--coat);color:var(--ink);transition:.2s}
+.talk a+a{background:#fff}.talk a:hover{background:var(--ink);color:#fff}
+
+/* просмотр */
+dialog{margin:auto;border:0;background:none;color:#fff;max-width:none;max-height:none;width:100vw;height:100dvh;overflow:hidden}
+dialog::backdrop{background:#060d13f2}
+dialog[open]{animation:pop .55s var(--out)}
+@keyframes pop{0%{clip-path:circle(0 at var(--px,50%) var(--py,50%))}100%{clip-path:circle(150% at var(--px,50%) var(--py,50%))}}
+dialog .in{position:absolute;inset:0;display:grid;place-items:center;background:#060d13}
+dialog video{height:min(100dvh,calc(100vw*16/9));aspect-ratio:9/16;max-width:100vw;background:#000}
+dialog button{position:absolute;z-index:2;font-weight:700;font-size:17px;min-height:52px;padding:0 20px;background:var(--coat);color:var(--ink)}
+dialog button:hover{background:#fff}
+#x{right:var(--pad);top:18px}#nx{right:var(--pad);bottom:24px;max-width:min(30vw,300px);text-align:left}
+video::cue{font:700 17px Golos,sans-serif;background:#000b;color:#fff}
+
+@media(max-width:820px){
+.bar{gap:16px;padding-block:10px}.bar .me{font-size:15px}.bar a:not(.me):not(.lang):not(.keep){display:none}
+.track{height:calc(100lvh*13.2)}
+.film video{height:66svh;bottom:auto}
+.film::after{background:linear-gradient(to top,var(--c) calc(34svh + var(--gap)),transparent calc(56svh + var(--gap)))}
+.cap{grid-template-columns:minmax(0,1fr);gap:12px;bottom:calc(20px + var(--gap))}
+.film h2{text-wrap:balance}
+#more h2{font-size:18.4vw;line-height:.98;text-wrap:wrap}#kuznitsa h2{font-size:26.6vw}#samolet h2{font-size:27vw}#flot h2{font-size:15.6vw;line-height:1.12}#taiga h2{font-size:20vw}#ryba h2{font-size:15.6vw}html[lang=en] #more h2{font-size:17vw}html[lang=en] #taiga h2{font-size:16.5vw}
+.go{justify-self:start;min-height:58px}
+.gate{--nh:30svh;--nt:max(84px,12svh);--lk:min(58vw,33svh)}
+#gate2{--lk:min(46vw,25svh)}#gate2 .lock{top:calc(100svh - var(--lk) - 268px)}.keybox{transform:rotateX(-8deg) rotateY(-50deg)}
+.lock{top:calc(100svh - var(--lk) - 128px)}
+.hello p+p{display:none}.hello p{font-size:19px;max-width:none}
+.rail{right:6px}.rail span{display:none}.rail button{width:28px;height:26px}.rail b{width:9px;height:9px}.rail .now b{height:22px}
+.duo{grid-template-columns:minmax(0,1fr)}.way{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nums li{grid-template-columns:minmax(0,1fr);gap:6px}.nums b{font-size:14.8vw}
+.row ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:26px}.row li{flex:0 0 56vw;scroll-snap-align:center}
+.last{height:200lvh}.talk p{flex-basis:100%;max-width:none}.talk a{flex:1;justify-content:center;padding:0 12px;white-space:nowrap;font-size:16px}
+#nx{max-width:58vw;right:auto;left:var(--pad);top:18px;bottom:auto;font-size:15px}
+dialog video{height:auto;width:min(100vw,calc(100dvh*9/16))}
+}
+@media(max-width:820px) and (max-height:700px){#gate2{--lk:15svh;--nh:27svh;--nt:58px}#gate2 .lock{top:calc(100svh - var(--lk) - 236px)}}
+@media(max-width:480px){.way{grid-template-columns:minmax(0,1fr)}}
+.calm .track,.calm .last{height:auto}.calm .stage{position:relative;height:auto}.calm .film{position:relative;height:100lvh;visibility:visible}.calm .film h2 i,.calm .cap p,.calm .go{opacity:1;transform:none;animation:none!important}.calm .gate{position:relative;height:100lvh}.calm #spray,.calm .edge,.calm .rail,.calm .sea2{display:none}.calm .hello{bottom:auto;top:calc(100svh - 110px)}.calm .stage{display:flex;flex-direction:column}.calm .gate,.calm .hello{order:-1}.calm .talk{opacity:1;visibility:visible;transform:none}
+</style></head><body>
+<header class="bar" id="bar"><a class="me" href="#top">Evgeniy Mednik</a><a href="#work">Work</a><a href="#how">Process</a><a class="keep" href="#talk">Contact</a><a class="lang" href="../" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a></header>
+<main>
+<section class="track" id="top" aria-label="Work"><h1 class="vh">Evgeniy Mednik: videos made with AI and 3D</h1>
+<div class="stage" id="stage">
+<svg class="edge" aria-hidden="true"><path id="edge"/></svg>
+<div class="gate" id="gate" aria-hidden="true">
+<div class="leaf l"><div class="paint"><picture><source media="(max-width:820px)" srcset="../p/name_en_m.webp"><img src="../p/name_en.webp" alt=""></picture></div></div>
+<div class="leaf r"><div class="paint"><picture><source media="(max-width:820px)" srcset="../p/name_en_m.webp"><img src="../p/name_en.webp" alt=""></picture></div><div class="lock"><img src="../p/lock.webp" alt=""><div class="keybox"><div class="keyw"><div class="key"></div></div></div></div></div>
+</div>
+<div class="hello" id="hello"><p>I create videos with AI and 3D: ads, cartoons, stories</p><p>Scroll to open the gates</p></div>
+<canvas id="spray" aria-hidden="true"></canvas>
+<nav class="rail" id="rail" aria-label="Videos"></nav>
+</div></section>
+
+<section class="how" id="how"><div class="duo"><div><h2>First a rough cut, then a film</h2>
+<p>Before anything is painted, I build the scene from simple figures in Blender. Camera, places and timing are already real, and changing them takes minutes. Then the same shot becomes a film.</p>
+<p>Drag the yellow line: this is the KUZNITSA video before and after.</p></div>
+<div class="wipe" id="wipe" style="--x:.5"><canvas width="540" height="960"></canvas><em>Rough cut</em><em>Film</em><div class="bar2"></div><input type="range" min="0" max="100" value="50" aria-label="Compare rough cut and film"></div></div>
+<ol class="way">
+<li><h3>Idea</h3><p>One clear problem and an ending nobody expects. You approve the script before animation starts.</p></li>
+<li><h3>Rough cut</h3><p>You see the whole video in simple figures and tell me what to change.</p></li>
+<li><h3>Animation</h3><p>Characters, product, light, motion. Faces and the product stay the same from shot to shot.</p></li>
+<li><h3>Sound</h3><p>Voice, music, subtitles and a frame-by-frame check. You get a file that is ready to post.</p></li></ol></section>
+
+<section class="nums" id="nums" aria-label="Numbers"><ul>
+<li><b data-n="60" data-s="%">60%</b><span>of viewers reached the last second of “The Man Who Locked the Sea”</span></li>
+<li><b data-n="205000">205,000</b><span>Instagram views in 30 days</span></li>
+<li><b data-n="24500">24,500</b><span>followers on TikTok</span></li></ul>
+<small>KADRAI channel. Instagram and TikTok stats as of December 28, 2026</small></section>
+
+<section class="row" id="work"><h2>All videos</h2><ul id="row"></ul></section>
+
+<section class="last" id="last"><div class="stage" id="talk">
+<video class="sea2" muted loop playsinline preload="none" id="sea2"></video>
+<div class="gate" id="gate2" aria-hidden="true"><div class="leaf l"><div class="paint"><picture><source media="(max-width:820px)" srcset="../p/end_en_m.webp"><img src="../p/end_en.webp" alt="" loading="lazy"></picture></div></div><div class="leaf r"><div class="paint"><picture><source media="(max-width:820px)" srcset="../p/end_en_m.webp"><img src="../p/end_en.webp" alt="" loading="lazy"></picture></div><div class="lock"><img src="../p/lock.webp" alt=""></div></div></div>
+<div class="talk"><h2 class="vh">Your turn</h2><p>Tell me what you want to show and send an example you like. I will answer how to make it and how long it takes. Based in Ashdod, Israel, working remotely.</p><a href="https://www.instagram.com/kadrai.studio/">Message on Instagram</a><a href="https://www.linkedin.com/in/evgeniy-mednik-1760b1411/">LinkedIn</a></div>
+</div></section>
 </main>
-<footer class="end" id="contact"><section><div class="in"><h2>Need a video? Tell me about it</h2>
-<p>Send your product or idea and an example of what you like. I will tell you how it can be made and how long it takes.</p>
-<div class="btns"><a class="btn" href="https://www.instagram.com/kadrai.studio/">Instagram @kadrai.studio</a><a class="btn b" href="https://www.linkedin.com/in/evgeniy-mednik-1760b1411/">LinkedIn</a></div>
-<small>Blender, MAGI-2, Omni Flash, Nano Banana, ElevenLabs, Claude. Based in Ashdod, Israel, working remotely.</small></div></section></footer>
-<dialog id="d" aria-label="Video player"><button id="x" type="button">Close</button><video id="dv" controls playsinline></video></dialog>
-<script>{
-const W=[
-['more','The Man Who Locked the Sea','3D cartoon, 0:49','A man locks the sea with a key while the whole village laughs at him. 37,400 Instagram views in three days.','Blender, hand-drawn characters, ElevenLabs'],
-['flot','A Navy for Soda','Cinematic 3D, 1:29','How a country paid for soda with submarines. The same characters stay consistent in every scene.','Nano Banana, MAGI-2, editing'],
-['samolet','Land the Plane','3D comedy, 1:03','Both pilots are out cold, so a passenger has to land the plane. The cockpit is built in 3D down to the last button.','Blender, studio lighting, sound'],
-['taiga','40 Years in the Taiga','Hand-drawn drama, 1:07','A family that saw no other people for forty years. 33,200 Instagram views.','Omni Flash, storyboard, editing'],
-['ryba','The Fish That Wore a Ring','2D ink cartoon, 0:30','A real Sunlight ring becomes the hero of the story, not a picture in the corner.','Animation in code, voice-over']];
-const P=(n,t,s)=>`<button class="play" type="button" data-v="${n}" aria-label="Watch “${s||t}” with sound"><video muted loop playsinline preload="none" poster="../p/${n}.jpg" data-src="../p/${n}.mp4"></video><span class="tag">${t}</span></button>`;
-const $=i=>document.getElementById(i);
-$('trio').innerHTML=P('more','Cartoon','The Man Who Locked the Sea')+P('flot','Cinematic','A Navy for Soda')+P('taiga','Drama','40 Years in the Taiga');
-$('g').innerHTML=W.map(w=>`<article>${P(w[0],'Watch',w[1])}<h3>${w[1]}</h3><div class="kind">${w[2]}</div><p>${w[3]}</p><p class="with">${w[4]}</p></article>`).join('')+'<a class="next" href="#contact"><b>Your video could be here</b><span>Tell me about it</span></a>';
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!$('d').open){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.3});
-const all=[...document.querySelectorAll('.play video')];if(!calm)all.forEach(v=>io.observe(v));
-document.addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)return;all.forEach(v=>v.pause());$('dv').innerHTML='<track kind="subtitles" srclang="en" label="English" default src="../v/'+b.dataset.v+'.en.vtt">';$('dv').src='../v/'+b.dataset.v+'.mp4';$('dv').poster='../p/'+b.dataset.v+'.jpg';$('dv').textTracks[0].mode='showing';$('d').showModal();$('dv').play().catch(()=>{})});
-$('x').onclick=()=>$('d').close();
-$('d').addEventListener('click',e=>{if(e.target===$('d'))$('d').close()});
-$('d').addEventListener('close',()=>{$('dv').pause();$('dv').removeAttribute('src');$('dv').load();if(!calm)all.forEach(v=>{io.unobserve(v);io.observe(v)})});
-}</script></body></html>
+<dialog id="d" aria-label="Video player"><div class="in"><video id="dv" controls playsinline></video></div><button id="x" type="button">Close</button><button id="nx" type="button"></button></dialog>
+<script>
+const R='../',EN=true,$=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,small=matchMedia('(max-width:820px)');
+// форма, сквозь которую влетаем в ролик: [команды, середина x, y, полуширина и полувысота свободного места]
+const SH={
+key:{d:[['M',-13,8],['C',-24,2,-30,-7,-30,-17],['C',-30,-34,-17,-47,0,-47],['C',17,-47,30,-34,30,-17],['C',30,-7,24,2,13,8],['L',22,50],['L',-22,50],['Z']],c:[0,-10],w:17,h:22,col:'#f0b429',r:0},
+win:{d:[['M',-30,-18],['C',-30,-36,-18,-46,0,-46],['C',18,-46,30,-36,30,-18],['L',30,18],['C',30,36,18,46,0,46],['C',-18,46,-30,36,-30,18],['Z']],c:[0,0],w:27,h:30,col:'#e9eef2',r:-9},
+bottle:{d:[['M',-7,-60],['L',7,-60],['L',7,-52],['L',6,-50],['L',6,-34],['C',6,-22,18,-20,18,-4],['L',18,50],['C',18,57,14,60,8,60],['L',-8,60],['C',-14,60,-18,57,-18,50],['L',-18,-4],['C',-18,-20,-6,-22,-6,-34],['L',-6,-50],['L',-7,-52],['Z']],c:[0,24],w:15,h:26,col:'#ff7ab8',r:16},
+fir:{d:[['M',0,-60],['L',17,-32],['L',9,-32],['L',26,-6],['L',14,-6],['L',36,26],['L',7,26],['L',7,44],['L',-7,44],['L',-7,26],['L',-36,26],['L',-14,-6],['L',-26,-6],['L',-9,-32],['L',-17,-32],['Z']],c:[0,10],w:15,h:15,col:'#f4ead0',r:0},
+fish:{d:[['M',46,0],['C',34,-20,8,-27,-16,-12],['L',-46,-26],['C',-40,-8,-40,8,-46,26],['L',-16,12],['C',8,27,34,20,46,0],['Z']],c:[12,0],w:22,h:14,col:'#ffe81a',r:0}};
+const F=[
+{id:'more',t:'Locked the Sea',full:'The Man Who Locked the Sea',k:'3D cartoon',l:'0:49',p:'Every evening an old man locks the sea with a key, and the whole village laughs at him. 37,400 Instagram views in three days.'},
+{id:'kuznitsa',s:'key',t:'KUZNITSA',full:'KUZNITSA',k:'Commercial, realism',l:'0:48',p:'Commissioned work. One factory quotes two friends two prices for the same scooter, so they walk in to find the catch.'},
+{id:'samolet',s:'win',t:'Land the Plane',k:'3D comedy',l:'1:03',p:'Both pilots are out cold. You are landing this plane, in a Hawaiian shirt and a neck pillow.'},
+{id:'flot',s:'bottle',t:'A Navy for Soda',k:'Cinematic history',l:'1:29',p:'How a country paid for soda with seventeen submarines and a cruiser. The same characters stay consistent in every scene.'},
+{id:'taiga',s:'fir',t:'40 Years in the Taiga',k:'Hand-drawn drama',l:'1:07',p:'For forty years this family saw no outsiders. They had not even heard about the war. 33,200 Instagram views.'},
+{id:'ryba',s:'fish',t:'The Fish and the Ring',full:'The Fish That Wore a Ring',k:'2D ink cartoon',l:'0:30',p:'A tourist lost a ring, and a fish found it and put it on. The Sunlight ring is the hero of the story, not a picture in the corner.'}];
+const play='<svg viewBox="0 0 20 22" aria-hidden="true"><path d="M0 0v22l20-11z"/></svg>';
+$('edge').ownerSVGElement.insertAdjacentHTML('beforebegin',F.map((f,i)=>{let n=0;const h=f.t.split(' ').map(w=>`<span class="w">${[...w].map(c=>`<i style="--n:${n++}">${c}</i>`).join('')}</span>`).join(' ');
+return `<article class="film" id="${f.id}" data-i="${i}" style="z-index:${i+1}"><video muted loop playsinline preload="none"></video><div class="cap"><h2 aria-label="${f.full||f.t}"><span aria-hidden="true">${h}</span></h2><p>${f.p}</p><button class="go" type="button" data-v="${i}">${play}Watch ${f.l}</button></div></article>`}).join(''));
+$('row').innerHTML=F.map((f,i)=>`<li><button type="button" data-v="${i}"><figure><img src="${R}p/${f.id}.jpg" alt="" loading="lazy"></figure><strong>${f.full||f.t}</strong><span>${f.k}, ${f.l}</span></button></li>`).join('');
+$('rail').innerHTML=F.map((f,i)=>`<button type="button" data-g="${i}"><span>${f.full||f.t}</span><b></b></button>`).join('');
+const films=[...document.querySelectorAll('.film')],vids=films.map(f=>f.querySelector('video')),rails=[...$('rail').children];
+const src=v=>{const i=vids.indexOf(v),n=i<0?'more':F[i].id;if(!v.dataset.ok){v.dataset.ok=1;v.poster=`${R}p/${n}_${small.matches?'m':'w'}.jpg`;v.src=`${R}v/${n}_${small.matches?'m':'w'}.mp4`}};
+const run=(v,on)=>{if(on&&!$('d').open){src(v);if(v.paused)v.play().catch(()=>{})}else if(!v.paused)v.pause()};
+// ключ из нескольких слоёв: у него появляется толщина
+document.querySelector('.key').innerHTML=Array.from({length:9},(_,i)=>`<img src="${R}p/key.webp" alt="" style="transform:translateZ(${(i-4)*1.6}px);${i>0&&i<8?'filter:brightness(.5)':''}">`).join('');
+
+const HERO=1.8,HOLD=.85,GO=1.05,IRIS=.95,at=i=>HERO+i*(HOLD+GO),END=at(5)+HOLD+IRIS+.12;
+if(!calm)$('top').style.height=`calc(100lvh*${(END+1).toFixed(2)})`;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>cl((t-a)/(b-a)),io=x=>x<.5?4*x*x*x:1-(-2*x+2)**3/2,ou=x=>1-(1-x)**3;
+let W=1,H=1,cur=0,tar=0,mx=0,my=0,act=-1;
+const size=()=>{W=$('stage').clientWidth;H=$('stage').clientHeight;const c=$('spray'),q=Math.min(devicePixelRatio,1.5);c.width=W*q;c.height=H*q;c.getContext('2d').setTransform(q,0,0,q,0,0)};
+const path=(s,k,a,cx,cy)=>{const co=Math.cos(a),si=Math.sin(a);let o='';for(const c of s.d){o+=c[0];for(let j=1;j<c.length;j+=2){const x=(c[j]-s.c[0])*k,y=(c[j+1]-s.c[1])*k;o+=(j>1?' ':'')+(cx+x*co-y*si).toFixed(1)+' '+(cy+x*si+y*co).toFixed(1)}}return o};
+function shape(i,p){ // ролик i открывается сквозь свою форму
+ const s=SH[F[i].s],e=films[i],L=$('edge');
+ if(p<=0||p>=1){e.style.clipPath=p<=0?'inset(50%)':'none';return false}
+ const k1=Math.max(W/2/s.w,H/2/s.h)*1.12,k0=Math.min(W,H)/150,q=io(p),born=ou(seg(p,0,.26)),k=(p<.3?k0*born*(1+p*.5):k0*1.15*(k1/(k0*1.15))**io(seg(p,.3,1)));
+ let cx=W/2,cy=H*(small.matches?.4:.46),a=(s.r+18*(1-born))*Math.PI/180*(1-q);
+ if(F[i].s==='fish'){cx=W*(-.2+.7*ou(seg(p,0,.5)));cy+=Math.sin(p*16)*H*.05*(1-q)}
+ if(F[i].s==='fir')cy+=H*.5*(1-born);
+ const d=path(s,k,a,cx,cy);e.style.clipPath=`path("${d}")`;L.setAttribute('d',d);L.setAttribute('stroke',s.col);L.setAttribute('stroke-width',Math.min(26,7+k*.8));return true}
+const leaf=(g,a,shk)=>{const l=g.querySelector('.l'),r=g.querySelector('.r');l.style.transform=`translateX(${shk}px) rotateY(${a}deg)`;r.style.transform=`translateX(${shk*.7}px) rotateY(${-a}deg)`;l.style.setProperty('--sh',a/150);r.style.setProperty('--sh',a/150)};
+const keyEl=document.querySelector('.key'),kbox=document.querySelector('.keybox');
+// брызги из щели
+const S=['drop0','drop1','foam0','foam1','foam2'].map(n=>{const i=new Image;i.src=`${R}p/${n}.webp`;return i});let P=[];
+const spit=(n,pw)=>{for(let j=0;j<n&&P.length<260;j++){const f=Math.random()<.17?2+(Math.random()*3|0):Math.random()*2|0,s=Math.random()<.5?-1:1;P.push({x:W/2+s*Math.random()*W*.03*pw,y:H*(.12+.8*Math.random()),vx:s*(80+Math.random()*620)*pw,vy:(-Math.random()*560+60)*pw,z:(f>1?26+Math.random()*64:9+Math.random()*26)*(W<820?.7:1),g:1,f,t:0,l:.7+Math.random()*.8,a:Math.random()*6})}};
+let tl=0;
+function frame(now){
+ requestAnimationFrame(frame);const dt=Math.min(.05,(now-tl)/1000||.016);tl=now;
+ const top=$('top').offsetTop,sy=scrollY;tar=(sy-top)/H;cur+=(tar-cur)*(1-Math.exp(-dt*11));if(Math.abs(tar-cur)<.0004)cur=tar;const t=cur;
+ const inStage=tar>-1&&tar<END+1;
+ if(inStage){
+  // ворота
+  const turn=io(seg(t,.04,.72)),open=seg(t,.72,HERO),a=118*open**1.35,g=$('gate');
+  g.style.visibility=open<1?'visible':'hidden';
+  const shk=(turn>0&&open<.25?Math.sin(now/17)*(1.2+3.4*turn)*(1-open*4):0);
+  if(open<1){leaf(g,a,shk);keyEl.style.transform=`rotateX(${-180*turn}deg)`;kbox.style.setProperty('--mx',mx.toFixed(3))}
+  $('hello').style.opacity=1-seg(t,.1,.5);
+  if(open>0&&open<.75)spit(dt*(open<.4?260:120),.6+open*1.5);else if(open===0&&Math.random()<dt*(2.2+turn*34))spit(1+turn*2|0,.28+.5*turn);
+  // ролики
+  let now_=-1;$('edge').setAttribute('d','');
+  F.forEach((f,i)=>{const st=at(i),inp=i?seg(t,st-GO,st):open,outp=i<5?seg(t,st+HOLD,st+HOLD+GO):seg(t,st+HOLD,st+HOLD+IRIS),e=films[i],v=vids[i],see=inp>0&&outp<1||i===0&&t<HERO;
+   e.classList.toggle('see',see);
+   if(i)shape(i,inp);
+   if(see){const z=1.16-.16*ou(inp)+.3*outp*outp;v.style.transform=`scale(${z.toFixed(4)}) translate(${(-mx*8).toFixed(1)}px,${(-my*6).toFixed(1)}px)`}
+   if(i===5){if(outp>0){const r=Math.hypot(W,H)/2*(1-io(outp))*1.05,h=outp>.62?0:0;e.style.clipPath=`circle(${Math.max(0,r)}px at 50% ${small.matches?33:46}%)`}}
+   const on=inp>.74&&outp<.16;if(on)now_=i;if(e.classList.contains('on')!==on){e.classList.toggle('on',on);e.inert=!on}
+   const near=t>st-GO-1.1&&t<st+HOLD+GO;if(near)src(v);run(v,see&&(i>0||t>.3)&&(i===5||outp<.03))});
+  if(now_>=0||t<HERO*.9||t>END-.3){if(act!==now_){act=now_;rails.forEach((r,i)=>r.classList.toggle('now',i===act))}}
+  $('rail').classList.toggle('show',t>HERO*.8&&t<END-.45);
+ }else vids.forEach(v=>run(v,false));
+ // капли
+ const c=$('spray').getContext('2d');if(P.length||c.dirty){c.clearRect(0,0,W,H);c.dirty=P.length;P=P.filter(p=>(p.t+=dt)<p.l&&p.y<H+80);for(const p of P){p.vy+=1300*dt*(p.f>1?.35:1);p.x+=p.vx*dt;p.y+=p.vy*dt;const u=p.t/p.l,z=p.z*Math.min(1,u*8)*(p.f>1?1+u:1)*(u>.75?(1-u)*4:1);c.save();c.translate(p.x,p.y);c.rotate(p.f>1?p.a+p.t:Math.atan2(p.vy,p.vx)+1.57);if(S[p.f].complete)c.drawImage(S[p.f],-z/2,-z/2,z,z);c.restore()}}
+ // последние ворота закрываются
+ const lt=$('last'),q=(sy-lt.offsetTop)/(lt.offsetHeight-H);
+ if(q>-1){const k=cl(q/.72),b=k<1?1-ou(k):0;leaf($('gate2'),112*b,k>.93&&k<1?Math.sin(now/15)*3:0);lt.classList.toggle('shut',k>.96);run($('sea2'),k<1)}else run($('sea2'),false);
+ $('bar').classList.toggle('named',tar>.9);
+}
+if(calm){document.documentElement.classList.add('calm');vids.forEach(src);films.forEach(f=>f.classList.add('see','on'))}
+else{size();films.forEach(f=>f.inert=true);addEventListener('resize',size);requestAnimationFrame(frame);
+ if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{mx+=((e.clientX/innerWidth*2-1)-mx)*.12;my+=((e.clientY/innerHeight*2-1)-my)*.12},{passive:true})}
+// строка сверху прячется, когда листают вниз
+let py=0;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-py)>8){$('bar').classList.toggle('up',y>py&&y>innerHeight*.6);py=y}},{passive:true});
+$('rail').onclick=e=>{const b=e.target.closest('button');if(b)scrollTo({top:$('top').offsetTop+(at(+b.dataset.g)+.12)*H,behavior:Math.abs(b.dataset.g-act)<2?'smooth':'auto'})};
+document.querySelectorAll('a[href="#talk"]').forEach(a=>a.onclick=e=>{e.preventDefault();scrollTo({top:$('last').offsetTop+$('last').offsetHeight-innerHeight})});
+
+// черновик ↔ фильм
+{const w=$('wipe'),c=w.querySelector('canvas'),x=c.getContext('2d'),r=w.querySelector('input'),v=document.createElement('video');let k=.5,man=false,vis=false,drag=false;v.muted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';v.src=R+'v/block.mp4';v.poster='';
+ const set=n=>{k=cl(n);w.style.setProperty('--x',k)};
+ const draw=t=>{if(!vis)return;requestAnimationFrame(draw);if(!man&&!calm)set(.5+.34*Math.sin(t/1300));if(v.readyState>1){const X=Math.round(540*k);x.drawImage(v,540,0,540,960,0,0,540,960);if(X>0)x.drawImage(v,0,0,X,960,0,0,X,960)}};
+ new IntersectionObserver(e=>{const n=e[0].isIntersecting;if(n&&!vis){vis=true;v.play().catch(()=>{});requestAnimationFrame(draw)}else if(!n){vis=false;v.pause()}},{rootMargin:'200px'}).observe(w);
+ const mv=e=>{man=true;const b=w.getBoundingClientRect();set((e.clientX-b.left)/b.width);r.value=k*100};
+ w.addEventListener('pointerdown',e=>{drag=true;w.setPointerCapture(e.pointerId);mv(e)});w.addEventListener('pointermove',e=>{if(drag||e.pointerType==='mouse')mv(e)});w.addEventListener('pointerup',()=>drag=false);w.addEventListener('pointercancel',()=>drag=false);r.oninput=()=>{man=true;set(r.value/100)}}
+// числа набегают
+if(!calm){const fm=(n,s)=>n.toLocaleString(EN?'en-US':'ru-RU').replace(/\s/g,'\u00a0')+(s||'');const o=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;o.unobserve(e.target);const b=e.target,n=+b.dataset.n,s=b.dataset.s,t0=performance.now();(function go(t){const p=cl((t-t0)/1500);b.textContent=fm(Math.round(n*ou(p)),s);if(p<1)requestAnimationFrame(go)})(t0)}),{threshold:.6});document.querySelectorAll('.nums b').forEach(b=>o.observe(b))}
+// просмотр со звуком
+let ci=0;const dv=$('dv');
+const show=i=>{ci=i;const f=F[i],n=F[(i+1)%6];dv.innerHTML=EN?`<track kind="subtitles" srclang="en" label="English" default src="${R}v/${f.id}.en.vtt">`:'';dv.poster=`${R}p/${f.id}.jpg`;dv.src=`${R}v/${f.id}.mp4`;if(EN)dv.textTracks[0].mode='showing';$('nx').textContent='Next: '+(n.full||n.t);if(!$('d').open)$('d').showModal();dv.play().catch(()=>{})};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-v]')||(e.target.closest('.film.on')&&{dataset:{v:e.target.closest('.film').dataset.i}});if(!b)return;$('d').style.setProperty('--px',e.clientX+'px');$('d').style.setProperty('--py',e.clientY+'px');show(+b.dataset.v)});
+$('x').onclick=()=>$('d').close();$('nx').onclick=e=>{e.stopPropagation();show((ci+1)%6)};dv.onended=()=>show((ci+1)%6);
+$('d').addEventListener('click',e=>{if(e.target.classList.contains('in'))$('d').close()});
+$('d').addEventListener('close',()=>{dv.pause();dv.removeAttribute('src');dv.load()});
+</script></body></html>
