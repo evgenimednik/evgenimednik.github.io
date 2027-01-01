@@ -1,33 +1,44 @@
 const R=document.documentElement.dataset.r,EN=false,$=i=>document.getElementById(i),small=matchMedia('(max-width:760px)'),touch=matchMedia('(hover:none)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-// работы: код, название, ярлык, раздел, [страница вместо ролика]
+// работы: код, название, ярлык, вид (real реализм, d3 3D-анимация, stick стикмены, ink рисованные), [страница вместо ролика]
 const F=[
-['scooter','Электроскутер','Реклама','ad'],
-['olivie','Кто придумал оливье','Короткий метр','film'],
-['flot','Флот за газировку','Короткий метр','film'],
-['gram','Один грамм','Ролик для бренда, пластилин','ad'],
-['taiga','40 лет в тайге','Рисованная драма','film'],
-['samolet','Посади самолёт','Мультфильм, комедия','anim'],
-['ikra','Икра в кильке','Графический роман','film'],
-['bts','От черновика к фильму','Как снят «Электроскутер»','bts','tricks/'],
-['gryadka','Кольцо на грядке','Ролик для бренда, тушь','ad'],
-['more','Море на ключ','Мультфильм','anim'],
-['styles','Одна сцена, двенадцать стилей','ИИ-концепт','bts','tricks/#styles'],
-['teplovoz','Тепловоз не глушат на ночь','Мультфильм','anim'],
-['zastryalo','Кольцо застряло','Ролик для бренда, поп-арт','ad'],
-['cunami','Старик и цунами','Мультфильм','anim'],
-['tank','Танк-половик','Мультфильм','anim'],
-['razmer','Как кольцо меняет размер','Ролик для бренда','ad'],
-['medali','Нобелевские медали в кислоте','Мультфильм','anim'],
-['poezd','Поезд пьёт воду на ходу','Мультфильм','anim'],
-['cepochka','Дырявая цепочка','Ролик для бренда, пластилин','ad'],
-['vedmy','Ночные ведьмы','Мультфильм','anim'],
-['ryba','Рыба надела кольцо','Ролик для бренда, тушь','ad'],
-['lestnica','Падение с самой высокой лестницы','Мультфильм, комедия','anim']].map(([id,t,k,g,u])=>({id,t,k,g,u})),
+['scooter','Электроскутер','Реклама','real'],
+['kinder','Киндер-сюрприз','Короткий метр','d3'],
+['olivie','Кто придумал оливье','Короткий метр','d3'],
+['flot','Флот за газировку','Короткий метр','d3'],
+['ikra','Икра в кильке','Графический роман','ink'],
+['taiga','40 лет в тайге','Рисованная драма','ink'],
+['shuba','Откуда взялась шуба','Короткий метр','d3'],
+['golova','Голова в ускорителе','Мультфильм','stick'],
+['izhma','Он убирал пустой аэродром','Мультфильм','stick'],
+['vaucher','Завод за две бутылки','Сатирический мультфильм','ink'],
+['gram','Один грамм','Ролик для бренда, пластилин','d3'],
+['samolet','Посади самолёт','Мультфильм, комедия','stick'],
+['bts','От черновика к фильму','Как снят «Электроскутер»','real','tricks/'],
+['gryadka','Кольцо на грядке','Ролик для бренда, тушь','ink'],
+['more','Море на ключ','Мультфильм','stick'],
+['styles','Одна сцена, двенадцать стилей','ИИ-концепт','d3','tricks/#styles'],
+['teplovoz','Тепловоз не глушат на ночь','Мультфильм','stick'],
+['zastryalo','Кольцо застряло','Ролик для бренда, поп-арт','ink'],
+['cunami','Старик и цунами','Мультфильм','stick'],
+['tank','Танк-половик','Мультфильм','stick'],
+['razmer','Как кольцо меняет размер','Ролик для бренда','ink'],
+['medali','Нобелевские медали в кислоте','Мультфильм','stick'],
+['poezd','Поезд пьёт воду на ходу','Мультфильм','stick'],
+['cepochka','Дырявая цепочка','Ролик для бренда, пластилин','d3'],
+['vedmy','Ночные ведьмы','Мультфильм','stick'],
+['ryba','Рыба надела кольцо','Ролик для бренда, тушь','ink'],
+['lestnica','Падение с самой высокой лестницы','Мультфильм, комедия','stick']].map(([id,t,k,g,u])=>({id,t,k,g,u})),
 REEL={id:'reel',t:'Шоурил 2026',k:'ИИ-фильмы и реклама'},Q=F.filter(f=>!f.u);
-const home=R+(EN?'':'ru/'),card=(f,w)=>{const q=w&&!small.matches?'_w':'',in_=`<figure><img src="${R}c/${f.id}${q}.jpg" alt="" loading="lazy"><video data-c="${R}c/${f.id}${q}.mp4" muted loop playsinline preload="none"></video></figure><strong>${f.t}</strong><span>${f.k}</span>`;return `<li class="card${w?' w':''}" data-g="${f.g}">${f.u?`<a href="${home}${f.u}">${in_}</a>`:`<button type="button" data-v="${f.id}">${in_}</button>`}</li>`};
-document.querySelectorAll('[data-cards]').forEach(u=>{const l=u.dataset.cards;u.innerHTML=(l==='*'?F:l.split(' ').map(i=>F.find(f=>f.id===i))).map((f,i)=>card(f,l==='*'&&!i)).join('')});
-// главные работы: широкие карточки находят одна на другую
-document.querySelectorAll('[data-stack]').forEach(u=>u.innerHTML=u.dataset.stack.split(' ').map((i,n)=>{const f=F.find(f=>f.id===i),q=small.matches?'':'_w';return `<li style="--i:${n}"><button type="button" data-v="${i}"><video data-s="c/${i}${q}.mp4" data-p="c/${i}${q}.jpg" muted loop playsinline preload="none"></video><b>${f.t}<span>${f.k}</span></b></button></li>`}).join(''));
+// сцены из «Электроскутера» в разделе «Реализм»: открывают сам фильм
+const SC=[['sc1','Те же лица, новое место'],['sc2','Товар крупно'],['sc3','Один свет, одно настроение']].map(([id,t])=>({id,t,k:'Сцена из «Электроскутера»',o:'scooter'}));
+const home=R+(EN?'':'ru/'),card=f=>{const in_=`<figure><img src="${R}c/${f.id}.jpg" alt="" loading="lazy"><video data-c="${R}c/${f.id}.mp4" muted loop playsinline preload="none"></video></figure><strong>${f.t}</strong><span>${f.k}</span>`;return `<li class="card" data-g="${f.g}">${f.u?`<a href="${home}${f.u}">${in_}</a>`:`<button type="button" data-v="${f.o||f.id}">${in_}</button>`}</li>`};
+const wide=(i,n)=>{const f=F.find(f=>f.id===i),q=small.matches?'_m':'_w';return `<li style="--i:${n}"><button type="button" data-v="${i}"><video data-s="c/${i}${q}.mp4" data-p="c/${i}${q}.jpg" muted loop playsinline preload="none"></video><b>${f.t}<span>${f.k}</span></b></button></li>`};
+// жанры идут по кругу: сначала выбранный, за ним остальные
+if($('loop')){const J=[['real','Реализм','scooter',[['real','']]],['d3','3D-анимация','kinder',[['d3','']]],['toon','Мультфильмы','ikra',[['stick','Стикмены'],['ink','Комиксы и рисованные']]]],st=$('loop').dataset.first,a=Math.max(0,J.findIndex(j=>j[0]===st));
+$('loop').innerHTML=[0,1,2].map(n=>J[(a+n)%3]).map(([g,t,top,parts],n)=>`<section class="band gen${n||!st?'':' first'}" id="${g}">${n||!st?`<h2>${t}</h2>`:''}<ul class="stack one">${wide(top,0)}</ul>${parts.map(([k,h])=>`${h?`<h3>${h}</h3>`:''}<ul class="grid">${F.filter(f=>f.g===k&&f.id!==top).concat(k==='real'?SC:[]).map(card).join('')}</ul>`).join('')}</section>`).join('')}
+document.querySelectorAll('[data-cards]').forEach(u=>{const l=u.dataset.cards;u.innerHTML=(l.split(' ').map(i=>F.find(f=>f.id===i))).map(card).join('')});
+// главные работы находят одна на другую. На компьютере в карточке два вертикальных кадра рядом, на телефоне один
+document.querySelectorAll('[data-stack]').forEach(u=>u.innerHTML=u.dataset.stack.split(' ').map(wide).join(''));
 // круг из двенадцати стилей
 if($('ring'))$('ring').firstElementChild.innerHTML='3d comic felt shadow clay ink voxel oil paper game toon lowpoly'.split(' ').map((s,i)=>`<img src="${R}c/st_${s}.jpg" alt="" style="--n:${i}">`).join('');
 document.querySelectorAll('.cnt').forEach(e=>e.textContent=F.length);
@@ -35,12 +46,30 @@ document.querySelectorAll('.cnt').forEach(e=>e.textContent=F.length);
 const live=(c,on)=>{const v=c.querySelector('video');if(on&&!calm){if(!v.src)v.src=v.dataset.c;v.play().then(()=>v.classList.add('on')).catch(()=>{})}else{v.classList.remove('on');v.pause()}};
 if(touch){const o=new IntersectionObserver(es=>es.forEach(e=>live(e.target,e.isIntersecting)),{rootMargin:'-22% 0px -22% 0px',threshold:.7});document.querySelectorAll('.card').forEach(c=>o.observe(c))}
 else document.querySelectorAll('.card').forEach(c=>{c.onmouseenter=()=>live(c,1);c.onmouseleave=()=>live(c,0);c.onfocusin=()=>live(c,1);c.onfocusout=()=>live(c,0)});
-if($('flt'))$('flt').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('flt').querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',q===b));document.querySelectorAll('.card').forEach(c=>c.hidden=b.value&&c.dataset.g!==b.value)};
-const bar=document.querySelector('.bar'),hv=document.querySelector('.hero video'),sk=[...document.querySelectorAll('.stack li')];let tick=0;
+const bar=document.querySelector('.bar'),hv=document.querySelector('.hero video'),sk=[...document.querySelectorAll('.stack:not(.one) li')];let tick=0;
 const onroll=()=>{tick=0;bar.classList.toggle('on',scrollY>(hv?innerHeight*.7:40));if(hv){const off=scrollY>innerHeight*1.05;if(off!==hv.paused&&!calm&&hv.src&&!$('d').open)off?hv.pause():hv.play().catch(()=>{})}
 if(!calm)sk.forEach((l,i)=>{const n=sk[i+1];if(!n)return;const a=l.getBoundingClientRect(),k=Math.min(1,Math.max(0,1-(n.getBoundingClientRect().top-a.top-16)/a.height));l.firstElementChild.style.transform=k?`scale(${1-.07*k})`:'';l.style.setProperty('--k',(k*.6).toFixed(3))})};
 addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(onroll)},{passive:true});addEventListener('resize',onroll);onroll();
 if($('ring'))new IntersectionObserver(e=>$('ring').classList.toggle('go',e[0].isIntersecting)).observe($('ring'));
+// вход: рисованные двери. Ключ ровно заходит в скважину, поворачивается, из щели бьёт вода, створки распахиваются в живой первый экран
+const root=document.documentElement;if(root.classList.contains('g')&&$('gate')){const g=$('gate'),K=$('key'),c=$('gc'),x=c.getContext('2d'),[l,r]=g.querySelectorAll('.leaf'),lock=g.querySelector('.lock>img');let fin=false,open=false,t0=0,tl=0,P=[],W,H,t;
+const pic=n=>{const i=new Image;i.src=`${R}p/${n}.webp`;return i},S=['drop0','drop1','foam0','foam1','foam2'].map(pic),need=[pic('gate_l'),pic('gate_r'),pic('key'),lock,...g.querySelectorAll('i img')];
+// стержень круглый и не вращается (5 слоёв), крутится только головка (15 слоёв)
+const lay=(n,z,cl)=>[...Array(n)].map((_,i)=>`<img src="${R}p/key.webp" alt="" style="transform:translateZ(${((i-(n-1)/2)*z).toFixed(1)}px)${i&&i<n-1?';filter:brightness(.55)':''}${cl}">`).join('');K.innerHTML=`<div>${lay(15,.9,';clip-path:inset(-5% 67.5% -5% -5%)')}</div>${lay(5,1.6,'')}`;const KR=K.firstElementChild,KS=[...K.children].slice(1);
+const end=()=>{if(fin)return;fin=true;clearTimeout(t);['wheel','touchmove'].forEach(e=>removeEventListener(e,end));removeEventListener('keydown',key);try{sessionStorage.gate=1}catch{}hv.play().catch(()=>{});g.classList.add('out');root.classList.replace('g','gone');setTimeout(()=>g.remove(),350)},key=e=>{if(e.key!=='Tab'&&e.key!=='Enter'&&e.key!==' ')end()},
+size=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)},seg=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a))),io=k=>k*k*(3-2*k),
+spit=(n,w)=>{for(let j=0;j<n&&P.length<240;j++){const f=Math.random()<.2?2+(Math.random()*3|0):Math.random()*2|0,s=Math.random()<.5?-1:1;P.push({x:W/2+s*Math.random()*W*.03*w,y:H*(.1+.8*Math.random()),vx:s*(80+Math.random()*640)*w,vy:(60-Math.random()*560)*w,z:(f>1?28+Math.random()*70:10+Math.random()*26)*(W<820?.75:1),f,t:0,l:.6+Math.random()*.7,a:Math.random()*6})}},
+draw=now=>{if(!g.isConnected)return;requestAnimationFrame(draw);if(!t0){t0=tl=now;size()}const T=(now-t0)/1000,dt=Math.min(.05,(now-tl)/1000);tl=now;
+// 0,35–1,2 ключ летит и входит; 1,3–1,85 поворот; 1,95–3,0 створки
+const q=seg(T,.35,1.2),s=1.5*(1-q)**2.2,turn=io(seg(T,1.3,1.85)),o=seg(T,1.95,3),hit=T>1.2?Math.exp(-(T-1.2)*16)*Math.sin((T-1.2)*70):0,u=.75+s;
+K.style.opacity=seg(T,.3,.42);K.style.transform=`translateX(${(-s*100).toFixed(2)}%)`;KR.style.transform=`rotateX(${(-180*turn).toFixed(1)}deg)`;const cp=`inset(-5% ${u<1?((1-u)*100).toFixed(2):-5}% -5% 31.5%)`;for(const i of KS)i.style.clipPath=cp;
+const a=116*o**1.5,sh=hit*3+(turn>0&&o<.25?Math.sin(now/15)*(1+3.4*turn)*(1-o*4):0);l.style.transform=`translateX(${sh.toFixed(2)}px) rotateY(${a.toFixed(2)}deg)`;r.style.transform=`translateX(${(sh*.7).toFixed(2)}px) rotateY(${(-a).toFixed(2)}deg)`;l.style.setProperty('--sh',a/150);r.style.setProperty('--sh',a/150);
+if(!open){if(T>1.9){open=true;if(hv.readyState)hv.currentTime=0;hv.play().catch(()=>{})}else if(!hv.paused)hv.pause()}
+if(o>0&&o<.7)spit(dt*(o<.4?300:130),.6+o*1.5);else if(turn>0&&!o)spit(dt*(20+120*turn),.3+.5*turn);
+x.clearRect(0,0,W,H);P=P.filter(p=>(p.t+=dt)<p.l&&p.y<H+80);for(const p of P){const e=p.f>1;p.vy+=1300*dt*(e?.35:1);p.x+=p.vx*dt;p.y+=p.vy*dt;const k=p.t/p.l,z=p.z*Math.min(1,k*8)*(e?1+k:1)*(k>.75?(1-k)*4:1);x.save();x.translate(p.x,p.y);x.rotate(e?p.a+p.t:Math.atan2(p.vy,p.vx)+1.57);if(S[p.f].complete&&S[p.f].width)x.drawImage(S[p.f],-z/2,-z/2,z,z);x.restore()}
+if(T>3.02)end()};
+t=setTimeout(end,9000);Promise.race([Promise.all(need.map(i=>i.decode().catch(()=>{}))),new Promise(f=>setTimeout(f,3500))]).then(()=>fin||requestAnimationFrame(draw));
+$('gs').onclick=end;['wheel','touchmove'].forEach(e=>addEventListener(e,end,{passive:true}));addEventListener('keydown',key);addEventListener('resize',()=>g.isConnected&&size())}
 // немое видео играет, только пока его видно
 const see=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{if(on&&!$('d').open){if(!v.src)v.src=R+(small.matches&&v.dataset.m||v.dataset.s);if(!calm)v.play().catch(()=>{})}else v.pause()}),{rootMargin:'25% 0px',threshold:0}),bg=document.querySelectorAll('video[data-s]');
 bg.forEach(v=>{v.muted=true;if(v.dataset.p)v.poster=R+(small.matches&&v.dataset.pm||v.dataset.p);see.observe(v)});
@@ -61,8 +90,8 @@ document.querySelectorAll('.tabs[data-for]').forEach(t=>{const el=$(t.dataset.fo
 if($('snd')){const v=$('sv'),b=[...$('snd').querySelectorAll('button[value]')],A=b.map(q=>{const a=new Audio;a.preload='none';a.src=`${R}v/s_${q.value}.m4a`;return a});let on=false;const mute=()=>A.forEach((a,i)=>a.muted=b[i].getAttribute('aria-pressed')!=='true'),stop=()=>{on=false;v.pause();A.forEach(a=>a.pause());$('sp').textContent='Включить звук'};
 const start=()=>{on=true;v.currentTime=0;mute();A.forEach(a=>{a.currentTime=0;a.play().catch(()=>{})});v.play();$('sp').textContent='Остановить'};v.muted=true;v.src=R+'v/zvuk.mp4';v.onended=()=>{if(on)start()};$('sp').onclick=()=>on?stop():start();b.forEach(q=>q.onclick=()=>{q.setAttribute('aria-pressed',q.getAttribute('aria-pressed')!=='true');mute();if(!on)start()});new IntersectionObserver(e=>{if(!e[0].isIntersecting&&on)stop()}).observe(v)}
 // просмотр со звуком
-let cur=null;const dv=$('dv'),EV='cepochka cunami flot gram gryadka ikra lestnica medali more olivie poezd razmer ryba samolet taiga tank teplovoz vedmy zastryalo'.split(' ');
-const show=f=>{cur=f;dv.innerHTML=EN&&EV.includes(f.id)?`<track kind="subtitles" srclang="en" label="English" default src="${R}v/${f.id}.en.vtt">`:'';dv.poster=f.id==='reel'?R+'c/hero_w.jpg':'';dv.src=`${R}v/${f.id}.mp4`;if(dv.firstChild)dv.textTracks[0].mode='showing';$('dn').textContent=f.t;$('dk').textContent=f.k;if(!$('d').open)$('d').showModal();bg.forEach(v=>v.pause());dv.play().catch(()=>{})},next=()=>show(Q[(Q.indexOf(cur)+1)%Q.length]);
+let cur=null;const dv=$('dv'),EV='cepochka cunami flot golova gram gryadka ikra izhma kinder lestnica medali more olivie poezd razmer ryba samolet shuba taiga tank teplovoz vaucher vedmy zastryalo'.split(' ');
+const show=f=>{cur=f;dv.innerHTML=EN&&EV.includes(f.id)?`<track kind="subtitles" srclang="en" label="English" default src="${R}v/${f.id}.en.vtt">`:'';dv.poster=f.id==='reel'?R+(small.matches?'c/hero_m.jpg':'c/reel.jpg'):'';dv.src=`${R}v/${f.id}${f.id==='reel'&&small.matches?'_m':''}.mp4`;if(dv.firstChild)dv.textTracks[0].mode='showing';$('dn').textContent=f.t;$('dk').textContent=f.k;if(!$('d').open)$('d').showModal();bg.forEach(v=>v.pause());dv.play().catch(()=>{})},next=()=>{const o=$('loop')?[...new Set([...$('loop').querySelectorAll('[data-v]')].map(b=>b.dataset.v))].map(i=>F.find(f=>f.id===i)):Q;show(o[(o.indexOf(cur)+1)%o.length])};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)show(b.dataset.v==='reel'?REEL:F.find(f=>f.id===b.dataset.v))});
 $('x').onclick=()=>$('d').close();$('nx').onclick=next;
 $('d').addEventListener('close',()=>{dv.pause();dv.removeAttribute('src');dv.load();bg.forEach(v=>{see.unobserve(v);see.observe(v)})});
