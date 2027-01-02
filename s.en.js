@@ -16,7 +16,7 @@ const F=[
 ['bts','Blockout to Film','Behind the Scenes of Electric Scooter','real','tricks/'],
 ['gryadka','The Ring in the Carrot Patch','Branded Content, Ink','ink'],
 ['more','The Man Who Locked the Sea','Animated Short Film','stick'],
-['styles','One Scene, Twelve Styles','AI Concept','d3','tricks/#styles'],
+['styles','One Scene, 25 Styles','AI Concept','d3','tricks/#styles'],
 ['teplovoz','Never Switch Off the Engine','Animated Short Film','stick'],
 ['zastryalo','The Stuck Ring','Branded Content, Pop Art','ink'],
 ['cunami','The Old Man and the Tsunami','Animated Short Film','stick'],
@@ -39,8 +39,9 @@ $('loop').innerHTML=[0,1,2].map(n=>J[(a+n)%3]).map(([g,t,top,parts],n)=>`<sectio
 document.querySelectorAll('[data-cards]').forEach(u=>{const l=u.dataset.cards;u.innerHTML=(l.split(' ').map(i=>F.find(f=>f.id===i))).map(card).join('')});
 // главные работы находят одна на другую. На компьютере в карточке два вертикальных кадра рядом, на телефоне один
 document.querySelectorAll('[data-stack]').forEach(u=>u.innerHTML=u.dataset.stack.split(' ').map(wide).join(''));
-// круг из двенадцати стилей
-if($('ring'))$('ring').firstElementChild.innerHTML='3d comic felt shadow clay ink voxel oil paper game toon lowpoly'.split(' ').map((s,i)=>`<img src="${R}c/st_${s}.jpg" alt="" style="--n:${i}">`).join('');
+// одна сцена в 25 стилях: список общий для круга, крупного просмотра и страницы «Как это сделано»
+const ST=[['film','Movie still'],['pop','Pop art comic'],['clay','Claymation'],['palekh','Lacquer miniature'],['anime','Anime'],['rubber','1930s cartoon'],['glass','Stained glass'],['toon','Slapstick cartoon'],['noir','Ink noir'],['felt','Felt and wool'],['neon','Neon'],['ukiyo','Woodblock print'],['anim3d','3D animation'],['etch','Engraving'],['psy','Psychedelic poster'],['gzhel','Blue porcelain'],['oil','Oil paint'],['brick','Toy bricks'],['paper','Cut paper'],['bronze','Bronze relief'],['pixel','16-bit game'],['water','Watercolor'],['shadow','Shadow theatre'],['kid','Crayon drawing'],['embroid','Embroidery']],sb=i=>`${R}c/s24/${ST[i][0]}_b.webp`;
+if($('stt'))$('stt').innerHTML=ST.map(([k,t],i)=>`<button type="button" value="c/s24/${k}_b.mp4" aria-pressed="${!i}">${t}</button>`).join('');
 document.querySelectorAll('.cnt').forEach(e=>e.textContent=F.length);
 // карточка оживает под мышью, на телефоне — когда целиком на экране
 const live=(c,on)=>{const v=c.querySelector('video');if(on&&!calm){if(!v.src)v.src=v.dataset.c;v.play().then(()=>v.classList.add('on')).catch(()=>{})}else{v.classList.remove('on');v.pause()}};
@@ -50,7 +51,26 @@ const bar=document.querySelector('.bar'),hv=document.querySelector('.hero video'
 const onroll=()=>{tick=0;bar.classList.toggle('on',scrollY>(hv?deep()+innerHeight*.7:40));if(hv){const off=shut||scrollY>deep()+innerHeight*1.05;if(off!==hv.paused&&!calm&&hv.src&&!$('d').open)off?hv.pause():hv.play().catch(()=>{})}
 if(!calm)sk.forEach((l,i)=>{const n=sk[i+1];if(!n)return;const a=l.getBoundingClientRect(),k=Math.min(1,Math.max(0,1-(n.getBoundingClientRect().top-a.top-16)/a.height));l.firstElementChild.style.transform=k?`scale(${1-.07*k})`:'';l.style.setProperty('--k',(k*.6).toFixed(3))})};
 addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(onroll)},{passive:true});addEventListener('resize',onroll);onroll();
-if($('ring'))new IntersectionObserver(e=>$('ring').classList.toggle('go',e[0].isIntersecting)).observe($('ring'));
+// круг стилей: сам медленно идёт, под мышью ждёт, его тянут мышью или пальцем, он докатывается и встаёт ровно на карточку
+let sty=()=>{};if($('ring')){const g=$('ring'),box=g.firstElementChild,N=ST.length,A=360/N,mod=i=>((i%N)+N)%N,nm=$('ro').firstElementChild,ns=$('ro').lastElementChild;let a=0,v=0,to=null,drag=null,over=false,vis=false,tl=0,front=-1,rad=1,hold=0;
+box.innerHTML=ST.map(([k,t])=>`<img data-k="${k}" alt="${t}" draggable="false">`).join('');const C=[...box.children],F1=document.createElement('video');F1.muted=F1.loop=F1.playsInline=true;F1.setAttribute('aria-hidden','true');box.append(F1);let fv=0;
+const size=()=>{rad=box.offsetWidth*1.05/(2*Math.tan(Math.PI/N));C.forEach((c,i)=>c.style.transform=`rotateY(${i*A}deg) translateZ(${rad}px)`)},
+put=()=>{box.style.transform=`rotateX(-4deg) translateZ(${-rad}px) rotateY(${-a}deg)`;const f=mod(Math.round(a/A));C.forEach((c,i)=>{const d=Math.abs(((i*A-a)%360+540)%360-180);c.style.visibility=d>88?'hidden':'visible';c.style.opacity=d<8?1:Math.max(.12,1-(d-8)/88)});if(f!==front){front=f;F1.classList.remove('on');F1.pause();clearTimeout(fv);if(!calm&&C[f].src)fv=setTimeout(()=>{if(!vis)return;F1.style.transform=C[f].style.transform+' translateZ(.6px)';F1.src=`${R}c/s24/${ST[f][0]}.mp4`;F1.play().then(()=>{if(front===f)F1.classList.add('on')}).catch(()=>{})},260);nm.textContent=ST[f][1];ns.textContent=`${f+1} of ${N}`}},
+go=i=>{let d=(i*A-a)%360;if(d>180)d-=360;if(d<-180)d+=360;to=a+d;v=0;hold=performance.now()+6000;kick()},
+step=now=>{if(!vis)return run=0;run=requestAnimationFrame(step);const dt=Math.min(.05,(now-tl)/1000);tl=now;
+if(drag){}else if(to!==null){a+=(to-a)*(1-Math.exp(-dt*7));if(Math.abs(to-a)<.02){a=to;to=null}}else if(Math.abs(v)>7){a+=v*dt;v*=Math.exp(-dt*1.9);hold=now+2600}else if(v){v=0;to=Math.round(a/A)*A;hold=now+2600}else if(!over&&!calm&&now>hold)a+=dt*5;put()};let run=0;const kick=()=>{if(vis&&!run){tl=performance.now();run=requestAnimationFrame(step)}};
+size();put();addEventListener('resize',()=>{size();put()});sty=go;
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis){front=-1;kick()}else F1.pause()}).observe(g);new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();C.forEach(c=>c.src=`${R}c/s24/${c.dataset.k}.webp`)}},{rootMargin:'900px'}).observe(g);
+g.onpointerenter=e=>{if(e.pointerType==='mouse')over=true};g.onpointerleave=()=>over=false;
+g.onpointerdown=e=>{if(e.button)return;drag={x:e.clientX,a,m:0,t:performance.now(),lx:e.clientX,k:e.target===F1?front:C.indexOf(e.target)};v=0;to=null;g.setPointerCapture(e.pointerId);g.classList.add('dr')};
+g.onpointermove=e=>{if(!drag)return;const k=57.3/rad*1.25,now=performance.now(),dt=Math.max(1,now-drag.t)/1000,dx=e.clientX-drag.lx;drag.m=Math.max(drag.m,Math.abs(e.clientX-drag.x));a=drag.a-(e.clientX-drag.x)*k;v=v*.6-dx*k/dt*.4;drag.t=now;drag.lx=e.clientX};
+const up=e=>{if(!drag)return;const d=drag;drag=null;g.classList.remove('dr');if(e.type==='pointercancel'||d.m>6){if(performance.now()-d.t>90)v=0;v=Math.max(-260,Math.min(260,v||.01));return}v=0;if(d.k<0)return to=Math.round(a/A)*A;d.k===front?big(d.k):go(d.k)};g.onpointerup=g.onpointercancel=up;
+g.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();to=null;a+=e.deltaX*57.3/rad;v=.01;hold=performance.now()+2600}},{passive:false});
+g.onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();go(mod(front+k))}else if(e.key==='Enter')big(front)};
+$('rp').onclick=()=>go(mod((to===null?front:Math.round(to/A))-1));$('rx').onclick=()=>go(mod((to===null?front:Math.round(to/A))+1));$('ro').onclick=()=>big(front)}
+// стиль крупно
+let sn=0;const big=i=>{sn=(i+ST.length)%ST.length;const b=$('si');b.style.backgroundImage=`url(${R}c/s24/${ST[sn][0]}.webp)`;b.poster=sb(sn);b.src=sb(sn).replace('webp','mp4');b.setAttribute('aria-label',$('sn').textContent=ST[sn][1]);if(!calm)b.play().catch(()=>{});$('sk').textContent=`${sn+1} of ${ST.length}`;new Image().src=sb((sn+1)%ST.length);if(!$('sd').open)$('sd').showModal();sty(sn)};
+$('sx').onclick=()=>big(sn+1);$('sp').onclick=()=>big(sn-1);$('sc').onclick=()=>$('sd').close();$('sd').addEventListener('close',()=>$('si').pause());$('sd').onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k)big(sn+k)};$('si').onclick=()=>big(sn+1);if($('sty'))$('sty').onclick=()=>big(Math.max(0,ST.findIndex(([k])=>$('sty').currentSrc.includes('/'+k+'_b'))));
 // обновили страницу или вернулись назад: то же место (сам браузер промахивается, потому что карточки собираются скриптом)
 if(hv)try{history.scrollRestoration='manual';if(!location.hash&&performance.getEntriesByType('navigation')[0].type!=='navigate')scrollTo({top:+sessionStorage.y||0,behavior:'instant'});addEventListener('pagehide',()=>{try{sessionStorage.y=scrollY}catch{}})}catch{}
 // вход: рисованные двери открывает прокрутка. Вниз: ключ входит, поворачивается, бьёт вода, створки распахиваются. Наверх: всё в обратную сторону, двери закрыты
@@ -96,7 +116,7 @@ new IntersectionObserver((e,ob)=>{if(e[0].isIntersecting){load();ob.disconnect()
 if($('orbit')){const el=$('orbit'),n=90,s=frames(el,small.matches?'krug_m':'krug',n,0),r=$('orbr');let d=null;const to=i=>{i=((Math.round(i)%n)+n)%n;let j=i,z=0;while(!s.ready(j)&&z++<8)j=(j+1)%n;s.put(s.ready(j)?j:i);r.value=i};
 el.onpointerdown=e=>{d=[e.clientX,s.cur];el.setPointerCapture(e.pointerId)};el.onpointermove=e=>{if(d)to(d[1]-(e.clientX-d[0])/el.clientWidth*n*.8)};el.onpointerup=el.onpointercancel=()=>d=null;r.oninput=()=>to(+r.value)}
 if($('boom')){const s=frames($('boom'),'razbor',40,0),r=$('boomr');r.oninput=()=>s.put(+r.value)}
-document.querySelectorAll('.tabs[data-for]').forEach(t=>{const el=$(t.dataset.for);t.onclick=e=>{const b=e.target.closest('button');if(!b)return;t.querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',q===b));if(el.tagName==='VIDEO'){el.pause();el.poster='';el.src=`${R}v/st_${b.value}.mp4`;el.play().catch(()=>{})}else el.src=R+b.value}});
+document.querySelectorAll('.tabs[data-for]').forEach(t=>{const el=$(t.dataset.for);t.onclick=e=>{const b=e.target.closest('button');if(!b)return;t.querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',q===b));if(el.tagName==='VIDEO'){el.pause();el.poster='';el.src=R+b.value;el.play().catch(()=>{})}else el.src=R+b.value}});
 // звук по слоям
 if($('snd')){const v=$('sv'),b=[...$('snd').querySelectorAll('button[value]')],A=b.map(q=>{const a=new Audio;a.preload='none';a.src=`${R}v/s_${q.value}.m4a`;return a});let on=false;const mute=()=>A.forEach((a,i)=>a.muted=b[i].getAttribute('aria-pressed')!=='true'),stop=()=>{on=false;v.pause();A.forEach(a=>a.pause());$('sp').textContent='Play with sound'};
 const start=()=>{on=true;v.currentTime=0;mute();A.forEach(a=>{a.currentTime=0;a.play().catch(()=>{})});v.play();$('sp').textContent='Stop'};v.muted=true;v.src=R+'v/zvuk.mp4';v.onended=()=>{if(on)start()};$('sp').onclick=()=>on?stop():start();b.forEach(q=>q.onclick=()=>{q.setAttribute('aria-pressed',q.getAttribute('aria-pressed')!=='true');mute();if(!on)start()});new IntersectionObserver(e=>{if(!e[0].isIntersecting&&on)stop()}).observe(v)}
