@@ -79,24 +79,24 @@ const pic=n=>{const i=new Image;i.src=`${R}p/${n}.webp`;return i},S=['drop0','dr
 // стержень круглый и не вращается (5 слоёв), крутится только головка (15 слоёв)
 const lay=(n,z,cl)=>[...Array(n)].map((_,i)=>`<img src="${R}p/key.webp" alt="" style="transform:translateZ(${((i-(n-1)/2)*z).toFixed(1)}px)${i&&i<n-1?';filter:brightness(.55)':''}${cl}">`).join('');K.innerHTML=`<div>${lay(15,.9,';clip-path:inset(-5% 67.5% -5% -5%)')}</div>${lay(5,1.6,'')}`;const KR=K.firstElementChild,KS=[...K.children].slice(1);
 const seg=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a))),io=k=>k*k*(3-2*k),aim=()=>seg(scrollY,0,len),
-size=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;len=Math.max(1,deep()*.8);c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)},
+size=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;len=Math.max(1,H*.68);c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)},
 spit=(n,w)=>{for(acc+=n;acc>=1;acc--){if(P.length>240)continue;const f=Math.random()<.2?2+(Math.random()*3|0):Math.random()*2|0,s=Math.random()<.5?-1:1;P.push({x:W/2+s*Math.random()*W*.03*w,y:H*(.1+.8*Math.random()),vx:s*(80+Math.random()*640)*w,vy:(60-Math.random()*560)*w,z:(f>1?28+Math.random()*70:10+Math.random()*26)*(W<820?.75:1),f,t:0,l:.6+Math.random()*.7,a:Math.random()*6})}};
-// путь прокрутки 0…1: до 0,34 ключ входит; 0,38–0,56 поворот; 0,6–1 створки
-const draw=now=>{const dt=Math.min(.05,(now-tl)/1000)||.016,to=aim(),was=p;tl=now;
-if(p<0||!used)p=to;else{const m=dt*1.5;p+=Math.min(m,Math.max(-m,(to-p)*(1-Math.exp(-dt*11))));if(Math.abs(to-p)<.0006)p=to}
-const dp=was<0?0:p-was,v=Math.min(1,Math.abs(dp)/dt*2.5),q=seg(p,0,.34),turn=io(seg(p,.38,.56)),o=seg(p,.6,1),s=.98*(1-q)**1.5,u=.75+s;
-if(was>=0&&used){if(was<.34&&p>=.34){hitT=now;hitK=1}if(was>.6&&p<=.6){hitT=now;hitK=2.2;spit(14,.5)}}
+// три прокрута мышью, у каждого своё действие: до 0,33 ключ входит; 0,36–0,64 поворот; 0,67–1 створки. Быстрее ≈3 с не открыть, но если страницу увели далеко вниз, двери догоняют
+const draw=now=>{const dt=Math.max(.001,Math.min(.05,(now-tl)/1000)),to=aim(),was=p;tl=now;
+if(p<0||!used||scrollY>deep()+H*2)p=to;else{const m=dt*((p>.66?.3:.4)+Math.max(0,scrollY-deep())/H*4);p+=Math.min(m,Math.max(-m,(to-p)*(1-Math.exp(-dt*8))));if(Math.abs(to-p)<.0006)p=to}
+const dp=was<0?0:p-was,v=Math.min(1,Math.abs(dp)/dt*2.5),q=seg(p,0,.33),turn=io(seg(p,.36,.64)),o=seg(p,.67,1),s=.98*(1-q)**1.5,u=.75+s;
+if(was>=0&&used){if(was<.33&&p>=.33){hitT=now;hitK=1}if(was>.67&&p<=.67){hitT=now;hitK=2.2;spit(14,.5)}}
 const e=(now-hitT)/1000,hit=e<.5?Math.exp(-e*14)*Math.sin(e*70)*hitK:0;
 K.style.transform=`translateX(${(-s*100).toFixed(2)}%)`;KR.style.transform=`rotateX(${(-180*turn).toFixed(1)}deg)`;const cp=`inset(-5% ${u<1?((1-u)*100).toFixed(2):-5}% -5% 31.5%)`;for(const i of KS)i.style.clipPath=cp;
-const a=116*o**1.4,sh=hit*3+(turn>0&&o<.25?Math.sin(now/15)*(1+3.4*turn)*(1-o*4)*v:0);l.style.transform=`translateX(${sh.toFixed(2)}px) rotateY(${a.toFixed(2)}deg)`;r.style.transform=`translateX(${(sh*.7).toFixed(2)}px) rotateY(${(-a).toFixed(2)}deg)`;l.style.setProperty('--sh',a/150);r.style.setProperty('--sh',a/150);hint.style.opacity=1-seg(p,.03,.12);
+const a=116*o**1.4,sh=hit*3+(turn>0&&o<.25?Math.sin(now/15)*(1+3.4*turn)*(1-o*4)*v:0);l.style.transform=`translateX(${sh.toFixed(2)}px) rotateY(${a.toFixed(2)}deg)`;r.style.transform=`translateX(${(sh*.7).toFixed(2)}px) rotateY(${(-a).toFixed(2)}deg)`;l.style.setProperty('--sh',a/150);r.style.setProperty('--sh',a/150);hint.style.opacity=1-seg(p,.6,.67);hint.style.pointerEvents=p>.6?'none':'';
 // ролик за дверями начинается с первого кадра, когда щель открылась
 const no=o<=0;if(no!==shut||was<0){shut=no;if(no){hv.pause();if(hv.readyState)hv.currentTime=0}else hv.play().catch(()=>{})}
-if(dp>0){if(o>0&&o<.7)spit(dp*620,.6+o*1.5);else if(turn>0&&!o)spit(dp*230,.3+.5*turn)}
+if(dp>0){if(o>0&&o<.7)spit(dp*1000,.6+o*1.5);else if(turn>0&&!o)spit(dp*230,.3+.5*turn)}
 x.clearRect(0,0,W,H);P=P.filter(p=>(p.t+=dt)<p.l&&p.y<H+80);for(const p of P){const e=p.f>1;p.vy+=1300*dt*(e?.35:1);p.x+=p.vx*dt;p.y+=p.vy*dt;const k=p.t/p.l,z=p.z*Math.min(1,k*8)*(e?1+k:1)*(k>.75?(1-k)*4:1);x.save();x.translate(p.x,p.y);x.rotate(e?p.a+p.t:Math.atan2(p.vy,p.vx)+1.57);if(S[p.f].complete&&S[p.f].width)x.drawImage(S[p.f],-z/2,-z/2,z,z);x.restore()}
-root.classList.toggle('g',p<.88);g.classList.toggle('by',p>.9);g.classList.toggle('on',p<1||P.length>0);
+root.classList.toggle('g',p<.9);g.classList.toggle('by',p>.92);g.classList.toggle('on',p<1||P.length>0);
 if(p!==to||P.length||e<.5)requestAnimationFrame(draw);else going=false},
 go=()=>{if(ready&&!going){going=true;tl=performance.now();requestAnimationFrame(draw)}};
-shut=aim()<.6;size();['wheel','touchstart','pointerdown','keydown'].forEach(e=>addEventListener(e,()=>used=true,{passive:true}));addEventListener('scroll',go,{passive:true});addEventListener('resize',()=>{size();go()});
+size();shut=aim()<.67;['wheel','touchstart','pointerdown','keydown'].forEach(e=>addEventListener(e,()=>used=true,{passive:true}));addEventListener('scroll',()=>{if(ready&&!location.hash)used=true;go()},{passive:true});addEventListener('resize',()=>{size();go()});
 hint.onclick=()=>{used=true;scrollTo({top:len,behavior:'smooth'})};
 Promise.race([Promise.all(need.map(i=>i.decode().catch(()=>{}))),new Promise(f=>setTimeout(f,2500))]).then(()=>{ready=true;go()})}
 // соседние полосы темнеют, только когда мышь сама двинулась, а не от прокрутки под ней
