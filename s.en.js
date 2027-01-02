@@ -46,32 +46,43 @@ document.querySelectorAll('.cnt').forEach(e=>e.textContent=F.length);
 const live=(c,on)=>{const v=c.querySelector('video');if(on&&!calm){if(!v.src)v.src=v.dataset.c;v.play().then(()=>v.classList.add('on')).catch(()=>{})}else{v.classList.remove('on');v.pause()}};
 if(touch){const o=new IntersectionObserver(es=>es.forEach(e=>live(e.target,e.isIntersecting)),{rootMargin:'-22% 0px -22% 0px',threshold:.7});document.querySelectorAll('.card').forEach(c=>o.observe(c))}
 else document.querySelectorAll('.card').forEach(c=>{c.onmouseenter=()=>live(c,1);c.onmouseleave=()=>live(c,0);c.onfocusin=()=>live(c,1);c.onfocusout=()=>live(c,0)});
-const bar=document.querySelector('.bar'),hv=document.querySelector('.hero video'),sk=[...document.querySelectorAll('.stack:not(.one) li')];let tick=0;
-const onroll=()=>{tick=0;bar.classList.toggle('on',scrollY>(hv?innerHeight*.7:40));if(hv){const off=scrollY>innerHeight*1.05;if(off!==hv.paused&&!calm&&hv.src&&!$('d').open)off?hv.pause():hv.play().catch(()=>{})}
+const bar=document.querySelector('.bar'),hv=document.querySelector('.hero video'),sk=[...document.querySelectorAll('.stack:not(.one) li')];let tick=0,shut=false;const run=$('run'),deep=()=>run?run.offsetHeight:0;
+const onroll=()=>{tick=0;bar.classList.toggle('on',scrollY>(hv?deep()+innerHeight*.7:40));if(hv){const off=shut||scrollY>deep()+innerHeight*1.05;if(off!==hv.paused&&!calm&&hv.src&&!$('d').open)off?hv.pause():hv.play().catch(()=>{})}
 if(!calm)sk.forEach((l,i)=>{const n=sk[i+1];if(!n)return;const a=l.getBoundingClientRect(),k=Math.min(1,Math.max(0,1-(n.getBoundingClientRect().top-a.top-16)/a.height));l.firstElementChild.style.transform=k?`scale(${1-.07*k})`:'';l.style.setProperty('--k',(k*.6).toFixed(3))})};
 addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(onroll)},{passive:true});addEventListener('resize',onroll);onroll();
 if($('ring'))new IntersectionObserver(e=>$('ring').classList.toggle('go',e[0].isIntersecting)).observe($('ring'));
-// вход: рисованные двери. Ключ ровно заходит в скважину, поворачивается, из щели бьёт вода, створки распахиваются в живой первый экран
-const root=document.documentElement;if(root.classList.contains('g')&&$('gate')){const g=$('gate'),K=$('key'),c=$('gc'),x=c.getContext('2d'),[l,r]=g.querySelectorAll('.leaf'),lock=g.querySelector('.lock>img');let fin=false,open=false,t0=0,tl=0,P=[],W,H,t;
+// обновили страницу или вернулись назад: то же место (сам браузер промахивается, потому что карточки собираются скриптом)
+if(hv)try{history.scrollRestoration='manual';if(!location.hash&&performance.getEntriesByType('navigation')[0].type!=='navigate')scrollTo({top:+sessionStorage.y||0,behavior:'instant'});addEventListener('pagehide',()=>{try{sessionStorage.y=scrollY}catch{}})}catch{}
+// вход: рисованные двери открывает прокрутка. Вниз: ключ входит, поворачивается, бьёт вода, створки распахиваются. Наверх: всё в обратную сторону, двери закрыты
+const root=document.documentElement;if(root.classList.contains('d')&&$('gate')){const g=$('gate'),K=$('key'),c=$('gc'),x=c.getContext('2d'),[l,r]=g.querySelectorAll('.leaf'),lock=g.querySelector('.lock>img'),hint=$('gs');let p=-1,used=false,going=false,ready=false,tl=0,hitT=-9,hitK=1,acc=0,P=[],W,H,len=1;
 const pic=n=>{const i=new Image;i.src=`${R}p/${n}.webp`;return i},S=['drop0','drop1','foam0','foam1','foam2'].map(pic),need=[pic('gate_l'),pic('gate_r'),pic('key'),lock,...g.querySelectorAll('i img')];
 // стержень круглый и не вращается (5 слоёв), крутится только головка (15 слоёв)
 const lay=(n,z,cl)=>[...Array(n)].map((_,i)=>`<img src="${R}p/key.webp" alt="" style="transform:translateZ(${((i-(n-1)/2)*z).toFixed(1)}px)${i&&i<n-1?';filter:brightness(.55)':''}${cl}">`).join('');K.innerHTML=`<div>${lay(15,.9,';clip-path:inset(-5% 67.5% -5% -5%)')}</div>${lay(5,1.6,'')}`;const KR=K.firstElementChild,KS=[...K.children].slice(1);
-const end=()=>{if(fin)return;fin=true;clearTimeout(t);['wheel','touchmove'].forEach(e=>removeEventListener(e,end));removeEventListener('keydown',key);try{sessionStorage.gate=1}catch{}hv.play().catch(()=>{});g.classList.add('out');root.classList.replace('g','gone');setTimeout(()=>g.remove(),350)},key=e=>{if(e.key!=='Tab'&&e.key!=='Enter'&&e.key!==' ')end()},
-size=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)},seg=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a))),io=k=>k*k*(3-2*k),
-spit=(n,w)=>{for(let j=0;j<n&&P.length<240;j++){const f=Math.random()<.2?2+(Math.random()*3|0):Math.random()*2|0,s=Math.random()<.5?-1:1;P.push({x:W/2+s*Math.random()*W*.03*w,y:H*(.1+.8*Math.random()),vx:s*(80+Math.random()*640)*w,vy:(60-Math.random()*560)*w,z:(f>1?28+Math.random()*70:10+Math.random()*26)*(W<820?.75:1),f,t:0,l:.6+Math.random()*.7,a:Math.random()*6})}},
-draw=now=>{if(!g.isConnected)return;requestAnimationFrame(draw);if(!t0){t0=tl=now;size()}const T=(now-t0)/1000,dt=Math.min(.05,(now-tl)/1000);tl=now;
-// 0,35–1,2 ключ летит и входит; 1,3–1,85 поворот; 1,95–3,0 створки
-const q=seg(T,.35,1.2),s=1.5*(1-q)**2.2,turn=io(seg(T,1.3,1.85)),o=seg(T,1.95,3),hit=T>1.2?Math.exp(-(T-1.2)*16)*Math.sin((T-1.2)*70):0,u=.75+s;
-K.style.opacity=seg(T,.3,.42);K.style.transform=`translateX(${(-s*100).toFixed(2)}%)`;KR.style.transform=`rotateX(${(-180*turn).toFixed(1)}deg)`;const cp=`inset(-5% ${u<1?((1-u)*100).toFixed(2):-5}% -5% 31.5%)`;for(const i of KS)i.style.clipPath=cp;
-const a=116*o**1.5,sh=hit*3+(turn>0&&o<.25?Math.sin(now/15)*(1+3.4*turn)*(1-o*4):0);l.style.transform=`translateX(${sh.toFixed(2)}px) rotateY(${a.toFixed(2)}deg)`;r.style.transform=`translateX(${(sh*.7).toFixed(2)}px) rotateY(${(-a).toFixed(2)}deg)`;l.style.setProperty('--sh',a/150);r.style.setProperty('--sh',a/150);
-if(!open){if(T>1.9){open=true;if(hv.readyState)hv.currentTime=0;hv.play().catch(()=>{})}else if(!hv.paused)hv.pause()}
-if(o>0&&o<.7)spit(dt*(o<.4?300:130),.6+o*1.5);else if(turn>0&&!o)spit(dt*(20+120*turn),.3+.5*turn);
+const seg=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a))),io=k=>k*k*(3-2*k),aim=()=>seg(scrollY,0,len),
+size=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;len=Math.max(1,deep()*.8);c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)},
+spit=(n,w)=>{for(acc+=n;acc>=1;acc--){if(P.length>240)continue;const f=Math.random()<.2?2+(Math.random()*3|0):Math.random()*2|0,s=Math.random()<.5?-1:1;P.push({x:W/2+s*Math.random()*W*.03*w,y:H*(.1+.8*Math.random()),vx:s*(80+Math.random()*640)*w,vy:(60-Math.random()*560)*w,z:(f>1?28+Math.random()*70:10+Math.random()*26)*(W<820?.75:1),f,t:0,l:.6+Math.random()*.7,a:Math.random()*6})}};
+// путь прокрутки 0…1: до 0,34 ключ входит; 0,38–0,56 поворот; 0,6–1 створки
+const draw=now=>{const dt=Math.min(.05,(now-tl)/1000)||.016,to=aim(),was=p;tl=now;
+if(p<0||!used)p=to;else{const m=dt*1.5;p+=Math.min(m,Math.max(-m,(to-p)*(1-Math.exp(-dt*11))));if(Math.abs(to-p)<.0006)p=to}
+const dp=was<0?0:p-was,v=Math.min(1,Math.abs(dp)/dt*2.5),q=seg(p,0,.34),turn=io(seg(p,.38,.56)),o=seg(p,.6,1),s=.98*(1-q)**1.5,u=.75+s;
+if(was>=0&&used){if(was<.34&&p>=.34){hitT=now;hitK=1}if(was>.6&&p<=.6){hitT=now;hitK=2.2;spit(14,.5)}}
+const e=(now-hitT)/1000,hit=e<.5?Math.exp(-e*14)*Math.sin(e*70)*hitK:0;
+K.style.transform=`translateX(${(-s*100).toFixed(2)}%)`;KR.style.transform=`rotateX(${(-180*turn).toFixed(1)}deg)`;const cp=`inset(-5% ${u<1?((1-u)*100).toFixed(2):-5}% -5% 31.5%)`;for(const i of KS)i.style.clipPath=cp;
+const a=116*o**1.4,sh=hit*3+(turn>0&&o<.25?Math.sin(now/15)*(1+3.4*turn)*(1-o*4)*v:0);l.style.transform=`translateX(${sh.toFixed(2)}px) rotateY(${a.toFixed(2)}deg)`;r.style.transform=`translateX(${(sh*.7).toFixed(2)}px) rotateY(${(-a).toFixed(2)}deg)`;l.style.setProperty('--sh',a/150);r.style.setProperty('--sh',a/150);hint.style.opacity=1-seg(p,.03,.12);
+// ролик за дверями начинается с первого кадра, когда щель открылась
+const no=o<=0;if(no!==shut||was<0){shut=no;if(no){hv.pause();if(hv.readyState)hv.currentTime=0}else hv.play().catch(()=>{})}
+if(dp>0){if(o>0&&o<.7)spit(dp*620,.6+o*1.5);else if(turn>0&&!o)spit(dp*230,.3+.5*turn)}
 x.clearRect(0,0,W,H);P=P.filter(p=>(p.t+=dt)<p.l&&p.y<H+80);for(const p of P){const e=p.f>1;p.vy+=1300*dt*(e?.35:1);p.x+=p.vx*dt;p.y+=p.vy*dt;const k=p.t/p.l,z=p.z*Math.min(1,k*8)*(e?1+k:1)*(k>.75?(1-k)*4:1);x.save();x.translate(p.x,p.y);x.rotate(e?p.a+p.t:Math.atan2(p.vy,p.vx)+1.57);if(S[p.f].complete&&S[p.f].width)x.drawImage(S[p.f],-z/2,-z/2,z,z);x.restore()}
-if(T>3.02)end()};
-t=setTimeout(end,9000);Promise.race([Promise.all(need.map(i=>i.decode().catch(()=>{}))),new Promise(f=>setTimeout(f,3500))]).then(()=>fin||requestAnimationFrame(draw));
-$('gs').onclick=end;['wheel','touchmove'].forEach(e=>addEventListener(e,end,{passive:true}));addEventListener('keydown',key);addEventListener('resize',()=>g.isConnected&&size())}
+root.classList.toggle('g',p<.88);g.classList.toggle('by',p>.9);g.classList.toggle('on',p<1||P.length>0);
+if(p!==to||P.length||e<.5)requestAnimationFrame(draw);else going=false},
+go=()=>{if(ready&&!going){going=true;tl=performance.now();requestAnimationFrame(draw)}};
+shut=aim()<.6;size();['wheel','touchstart','pointerdown','keydown'].forEach(e=>addEventListener(e,()=>used=true,{passive:true}));addEventListener('scroll',go,{passive:true});addEventListener('resize',()=>{size();go()});
+hint.onclick=()=>{used=true;scrollTo({top:len,behavior:'smooth'})};
+Promise.race([Promise.all(need.map(i=>i.decode().catch(()=>{}))),new Promise(f=>setTimeout(f,2500))]).then(()=>{ready=true;go()})}
+// соседние полосы темнеют, только когда мышь сама двинулась, а не от прокрутки под ней
+const pk=document.querySelector('.pick');if(pk){let m=0;addEventListener('scroll',()=>{m=0;pk.classList.remove('mv')},{passive:true});pk.addEventListener('pointermove',e=>{if((m+=Math.abs(e.movementX)+Math.abs(e.movementY))>6)pk.classList.add('mv')})}
 // немое видео играет, только пока его видно
-const see=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{if(on&&!$('d').open){if(!v.src)v.src=R+(small.matches&&v.dataset.m||v.dataset.s);if(!calm)v.play().catch(()=>{})}else v.pause()}),{rootMargin:'25% 0px',threshold:0}),bg=document.querySelectorAll('video[data-s]');
+const see=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{if(on&&!$('d').open){if(!v.src)v.src=R+(small.matches&&v.dataset.m||v.dataset.s);if(!calm)v.play().then(()=>{if(v===hv&&shut){v.pause();v.currentTime=0}}).catch(()=>{})}else v.pause()}),{rootMargin:'25% 0px',threshold:0}),bg=document.querySelectorAll('video[data-s]');
 bg.forEach(v=>{v.muted=true;if(v.dataset.p)v.poster=R+(small.matches&&v.dataset.pm||v.dataset.p);see.observe(v)});
 // черновик и фильм
 if($('wipe')){const w=$('wipe'),c=w.querySelector('canvas'),x=c.getContext('2d'),r=w.querySelector('input'),v=document.createElement('video');let k=.5,vis=false,drag=false;v.muted=v.loop=v.playsInline=true;v.preload='none';v.src=R+'v/block.mp4';
